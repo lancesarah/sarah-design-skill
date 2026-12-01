@@ -9,6 +9,7 @@ import { OverlayMenu, type MenuPoint } from "./OverlayMenu";
 export function DetailPanel({
   label,
   hidden = false,
+  placement = "page",
   id,
   onClose,
   onExited,
@@ -25,6 +26,7 @@ export function DetailPanel({
 }: {
   label: string;
   hidden?: boolean;
+  placement?: "page" | "viewport";
   id?: string;
   onClose?: () => void;
   onExited?: () => void;
@@ -128,6 +130,7 @@ export function DetailPanel({
     <aside
       ref={panelRef}
       className="todo-side"
+      data-placement={placement === "viewport" ? placement : undefined}
       id={id}
       aria-label={label}
       hidden={hidden}

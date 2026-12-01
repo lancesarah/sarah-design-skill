@@ -1,9 +1,9 @@
 "use client";
 
-import { ASSIGNEE_PEOPLE, Empty, Widget, WidgetEmpty, WidgetList, WidgetMore, WidgetRow } from "@lance-live/sds";
+import { ASSIGNEE_PEOPLE, Empty, Widget, WidgetEmpty, WidgetList, WidgetMore, LeaderboardRow, Podium } from "@lance-live/sds";
 import Link from "next/link";
 import { useState } from "react";
-import { Podium, Rank, RangeSegments, initialsFrom, type Range } from "./leaderboard";
+import { RangeSegments, initialsFrom, type Range } from "./leaderboard";
 
 /** Work closed in the window: work orders, PMs, and readings logged. */
 type Engineer = { id: string; name: string; workOrders: number; pms: number; readings: number };
@@ -55,14 +55,13 @@ export function MaintenanceLeaderboardWidget() {
           {shown.length ? (
         <WidgetList>
           {shown.map((person, index) => (
-            <WidgetRow
+            <LeaderboardRow
               key={person.id}
               as={Link}
               href="/todos"
-              lead={<Rank place={index + 4} />}
+              place={index + 4}
               title={person.name}
               subtitle={`${plural(person.pms, "PM")} · ${plural(person.readings, "reading")}`}
-              subtitleTone="muted"
               meta={<span className="home-hk-person-left">{plural(person.workOrders, "work order")}</span>}
             />
           ))}

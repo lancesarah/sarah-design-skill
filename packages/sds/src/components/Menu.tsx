@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { Icon, type IconName } from "../icons";
 import { OverlayMenu } from "./OverlayMenu";
 
@@ -20,10 +20,16 @@ export type MenuItem = {
   danger?: boolean;
   description?: string;
   state?: "hover";
+  keywords?: readonly string[];
+  count?: number;
 };
 
+export type MenuGroup = { id: string; label?: string; items: readonly MenuItem[] };
+
 export type MenuProps = {
-  items: MenuItem[];
+  items?: readonly MenuItem[];
+  groups?: readonly MenuGroup[];
+  searchLabel?: string;
   value?: string;
   onValueChange?: (value: string) => void;
   placeholder?: string;
@@ -34,12 +40,15 @@ export type MenuProps = {
   onOpenChange?: (open: boolean) => void;
   triggerLabel?: string;
   invalid?: boolean;
+  disabled?: boolean;
   triggerState?: "hover";
   className?: string;
 };
 
 export function Menu({
-  items,
+  items = [],
+  groups,
+  searchLabel = "Search options",
   value,
   onValueChange,
   placeholder = "Anytime",
@@ -49,17 +58,51 @@ export function Menu({
   onOpenChange,
   triggerLabel,
   invalid,
+  disabled,
   triggerState,
   className,
 }: MenuProps) {
   const [internalOpen, setInternalOpen] = useState(false);
   const [query, setQuery] = useState("");
   const anchorRef = useRef<HTMLButtonElement>(null);
+  const searchRef = useRef<HTMLInputElement>(null);
   const shown = open ?? internalOpen;
   const listId = useId();
-  const selected = items.find((item) => item.value === value);
+  const selected = (groups?.flatMap(group => group.items) ?? items).find(item => item.value === value);
   const triggerIcon = selected?.icon ?? placeholderIcon;
-  const visible = items.filter((item) => item.label.toLowerCase().includes(query.trim().toLowerCase()));
+  const needle = query.trim().toLowerCase();
+  const visible = (groups ?? [{ id: "default", items }]).map(group => ({
+    ...group,
+    items: group.items.filter(item => [item.label, ...(item.keywords ?? [])].some(text => text.toLowerCase().includes(needle))),
+  })).filter(group => group.items.length);
+
+  const onMenuKey = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (!["ArrowDown", "ArrowUp", "Home", "End", "Enter", "Escape"].includes(event.key)) return;
+    const buttons = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>("button"));
+    if (event.key === "Escape") {
+      event.preventDefault();
+      event.stopPropagation();
+      if (open === undefined) setInternalOpen(false);
+      onOpenChange?.(false);
+      anchorRef.current?.focus();
+      return;
+    }
+    if (!buttons.length) return;
+    const index = buttons.indexOf(event.target as HTMLButtonElement);
+    if (event.key === "Enter") {
+      if (event.target === searchRef.current) {
+        event.preventDefault();
+        buttons[0].click();
+      }
+      return;
+    }
+    if (event.target === searchRef.current && (event.key === "Home" || event.key === "End")) return;
+    event.preventDefault();
+    const next = event.key === "Home" ? 0 : event.key === "End" ? buttons.length - 1
+      : event.key === "ArrowDown" ? (index + 1) % buttons.length
+      : index <= 0 ? buttons.length - 1 : index - 1;
+    buttons[next].focus();
+  };
 
   useEffect(() => {
     if (!shown || (open !== undefined && !onOpenChange)) return;
@@ -84,10 +127,19 @@ export function Menu({
         aria-haspopup="menu"
         aria-label={triggerLabel}
         aria-invalid={invalid || undefined}
+        disabled={disabled}
         onClick={() => {
+          if (!shown && groups) setQuery("");
           if (open === undefined) setInternalOpen((next) => !next);
           onOpenChange?.(!shown);
         }}
+        onKeyDown={groups ? event => {
+          if (event.key !== "ArrowDown" || shown) return;
+          event.preventDefault();
+          setQuery("");
+          if (open === undefined) setInternalOpen(true);
+          onOpenChange?.(true);
+        } : undefined}
       >
         <span className="pair">
           {selected?.triggerContent ?? <>
@@ -97,25 +149,32 @@ export function Menu({
         </span>
         <Icon name="chevron" size={14} />
       </button>
-      <OverlayMenu open={shown} anchorRef={anchorRef} marker={listId}>
+      <OverlayMenu open={shown} anchorRef={anchorRef} marker={listId}
+        initialFocus={groups ? searchable ? "input[type=search]" : "[role=menuitemradio]" : undefined}
+        onKeyDown={groups ? onMenuKey : undefined}>
         {searchable ? (
           <>
             <label className="menu-search">
               <Icon name="search" size={18} />
               <input
+                ref={searchRef}
                 type="search"
                 value={query}
                 placeholder="Search..."
-                aria-label="Search options"
+                aria-label={searchLabel}
                 onChange={(event) => setQuery(event.target.value)}
               />
             </label>
             <span className="menu-rule" />
           </>
         ) : null}
-        {visible.map((item, index) => (
+        {visible.map((group, groupIndex) => (
+          <Fragment key={group.id}>
+            {groupIndex ? <span className="menu-rule" role="separator" /> : null}
+            {group.label ? <span className="menu-section-title">{group.label}</span> : null}
+            {group.items.map((item, index) => (
           <Fragment key={item.value}>
-            {item.dividerBefore || (item.danger && index > 0 && !visible[index - 1]?.danger) ? <span className="menu-rule" role="separator" /> : null}
+            {item.dividerBefore || (item.danger && index > 0 && !group.items[index - 1]?.danger) ? <span className="menu-rule" role="separator" /> : null}
             {item.section ? <span className="menu-section-title">{item.section}</span> : null}
             <button
               className={["menu-item", item.danger ? "danger" : "", item.state === "hover" ? "is-hover" : ""].filter(Boolean).join(" ")}
@@ -126,6 +185,7 @@ export function Menu({
                 onValueChange?.(item.value);
                 if (open === undefined) setInternalOpen(false);
                 onOpenChange?.(false);
+                if (groups) anchorRef.current?.focus();
               }}
             >
               {!item.content && item.icon ? <Icon name={item.icon} size={18} /> : null}
@@ -137,8 +197,11 @@ export function Menu({
               ) : (
                 <span>{item.label}{item.suffix ? <span className="menu-label-suffix"> · {item.suffix}</span> : null}</span>
               ))}
+              {item.count == null ? null : <span className="menu-option-count">{item.count}</span>}
               {item.danger ? null : <Icon name="check" size={14} className="check" />}
             </button>
+          </Fragment>
+            ))}
           </Fragment>
         ))}
       </OverlayMenu>

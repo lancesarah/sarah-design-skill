@@ -1,5 +1,6 @@
 "use client";
 
+import { ConversationRow } from "@lance-live/sds";
 import { Chip, Avatar, Button, Checkbox, ConfirmDialog, Day, Empty, Icon, Message, OverlayMenu, Person, Resolved, SegmentedControl, Status, Ticket, TicketNote, Typing, type IconName } from "@lance-live/sds";
 import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode, type RefObject } from "react";
 import { useNotify } from "./action-toast";
@@ -59,14 +60,16 @@ export const MESSAGE_COUNT = THREADS.filter((thread) => !thread.read).length;
 
 function ThreadRow({ thread, selected, onSelect }: { thread: Thread; selected?: boolean; onSelect?: () => void }) {
   return (
-    <button
-      type="button"
-      role="option"
-      className={["notice-row", thread.read ? "" : "is-unread", thread.support ? "is-support" : "", isGroupChat(thread) ? "is-room" : "", thread.muted ? "is-muted" : ""].filter(Boolean).join(" ")}
-      aria-selected={selected}
-      onClick={onSelect}
-    >
-      {thread.photo ? (
+    <ConversationRow
+      className={[thread.support ? "is-support" : "", isGroupChat(thread) ? "is-room" : "", thread.muted ? "is-muted" : ""].filter(Boolean).join(" ")}
+      name={thread.title}
+      context={thread.sub}
+      preview={thread.note}
+      time={thread.time}
+      unread={!thread.read}
+      selected={selected}
+      onSelect={onSelect}
+      identity={thread.photo ? (
         <Avatar photo={thread.photo}>
           {thread.verified ? (
             <span className="avatar-verified">
@@ -85,19 +88,13 @@ function ThreadRow({ thread, selected, onSelect }: { thread: Thread; selected?: 
       ) : (
         <Avatar initials={thread.initials} />
       )}
-      {thread.support ? (
+      content={thread.support ? (
         <span className="person-copy person-title">
           <span className="title">{thread.title}</span>
           {thread.sub ? <span className="sub">{thread.sub}</span> : null}
         </span>
-      ) : (
-        <span className="notice-copy">
-          {thread.sub ? <span className="notice-sub">{thread.sub}</span> : null}
-          <span className="notice-title">{thread.title}</span>
-          {thread.note ? <span className="notice-sub">{thread.note}</span> : null}
-        </span>
-      )}
-      {thread.support || thread.muted ? (
+      ) : undefined}
+      end={thread.support || thread.muted ? (
         <span className="ticket-go" aria-hidden="true">
           <Icon name="chevron" size={16} />
         </span>
@@ -111,7 +108,7 @@ function ThreadRow({ thread, selected, onSelect }: { thread: Thread; selected?: 
           ) : null}
         </span>
       )}
-    </button>
+    />
   );
 }
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from "react";
+import { useLayoutEffect, useRef, type CSSProperties, type KeyboardEventHandler, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from "react";
 import { createPortal } from "react-dom";
 
 const EDGE = 8;
@@ -87,6 +87,8 @@ export function OverlayMenu({
   onPointerDown,
   point,
   align = "start",
+  initialFocus,
+  onKeyDown,
 }: {
   open: boolean;
   anchorRef: RefObject<HTMLElement | null>;
@@ -101,6 +103,8 @@ export function OverlayMenu({
   point?: { x: number; y: number } | null;
   /** End lines the menu's right edge up with the trigger, so it opens into the panel. */
   align?: "start" | "end";
+  initialFocus?: string;
+  onKeyDown?: KeyboardEventHandler<HTMLDivElement>;
 }) {
   const menuRef = useRef<HTMLDivElement>(null);
 
@@ -148,6 +152,11 @@ export function OverlayMenu({
     };
   }, [open, anchorRef, placement, children, point, align]);
 
+  useLayoutEffect(() => {
+    if (!open || !initialFocus) return;
+    menuRef.current?.querySelector<HTMLElement>(initialFocus)?.focus({ preventScroll: true });
+  }, [open, initialFocus]);
+
   if (!open || typeof document === "undefined") return null;
 
   const style: CSSProperties = {
@@ -166,11 +175,12 @@ export function OverlayMenu({
       data-menu={marker}
       style={style}
       onPointerDown={onPointerDown}
+      onKeyDown={onKeyDown}
       onWheel={event => event.stopPropagation()}
       onTouchMove={event => event.stopPropagation()}
     >
       {children}
     </div>,
-    document.body,
+    anchorRef.current?.closest("dialog[open]") ?? document.body,
   );
 }

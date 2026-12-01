@@ -447,9 +447,6 @@ html[data-theme="dark"] .board-fact { background: var(--grey); }
 .boards-side .board-card.board-custom-list:not(.is-drop) > .widget-head {
   background: color-mix(in srgb, var(--board-list-color) 12%, var(--white));
 }
-.boards-side .board-custom-list .board-room:not(.is-done, .is-selected, .board-room-skeleton):hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)) {
-  background: color-mix(in srgb, var(--board-list-color) 8%, var(--white));
-}
 .board-list-swatch {
   box-sizing: border-box;
   flex: none;
@@ -466,63 +463,16 @@ html[data-theme="dark"] .board-fact { background: var(--grey); }
 .board-print-frame { position: fixed; inline-size: 0; block-size: 0; border: 0; inset: 0 auto auto 0; }
 
 /* The rows sit 2px in, like a widget list. */
-.board-rooms {
-  display: flex;
-  flex-direction: column;
-  margin: 0;
-  padding: var(--space-2);
-  list-style: none;
-}
 
 /* One room, one line: state, number, type, service, then the one fact that changes through the day. */
-.board-room {
-  display: grid;
-  grid-template-columns: 18px 36px 44px 52px minmax(0, 1fr) auto;
-  align-items: center;
-  column-gap: var(--space-4);
-  min-height: 40px;
-  padding: 0 var(--space-8);
-  border-radius: 4px;
-  color: var(--black);
-  font-size: var(--text-16);
-  line-height: 22px;
-  cursor: grab;
-}
-
-.board-room:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)) { background: var(--surface-hover); }
 
 /* A cleaned room keeps the complete green. Hover does not wash it back to grey. */
-.board-room.is-done,
-.board-room.is-done:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)) {
-  background: color-mix(in srgb, var(--status-complete) 14%, transparent);
-}
-
-.board-room:active { cursor: grabbing; }
-.board-room[data-readonly] { cursor: default; }
-
-.board-room.is-dragging { opacity: 0.4; }
 
 /* Auto-assign uses the Transitions.dev skeleton reveal pattern, tuned to board row geometry. */
 .boards-page {
   --t-skel-reveal-dur: 360ms;
   --t-skel-reveal-blur: 2px;
   --t-skel-reveal-ease: var(--ease-out);
-}
-
-.board-room.is-leaving {
-  opacity: 0.28;
-  scale: 0.985;
-  pointer-events: none;
-  transition: opacity 220ms var(--ease-out), scale 220ms var(--ease-out);
-}
-
-.board-room-skeleton,
-.board-room-skeleton:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)) {
-  background: none;
-  cursor: default;
-  pointer-events: none;
-  animation: t-skel-row-in 220ms var(--ease-out) backwards;
-  animation-delay: calc(min(var(--sk-i, 0), 10) * 36ms);
 }
 
 .board-sk {
@@ -545,24 +495,6 @@ html[data-theme="dark"] .board-fact { background: var(--grey); }
   background: linear-gradient(90deg, transparent 25%, color-mix(in srgb, var(--on-image) 28%, transparent) 50%, transparent 75%);
   animation: board-sk-shimmer 640ms linear backwards;
   animation-delay: calc(180ms + min(var(--sk-i, 0), 5) * 36ms);
-}
-
-.board-room.is-arriving.t-skel-content {
-  animation: t-skel-reveal var(--t-skel-reveal-dur) var(--t-skel-reveal-ease) backwards;
-  animation-delay: calc(min(var(--sk-i, 0), 10) * 36ms);
-}
-
-.board-room.t-skel-content {
-  opacity: 0;
-  filter: blur(var(--t-skel-reveal-blur));
-  transition:
-    opacity var(--t-skel-reveal-dur) var(--t-skel-reveal-ease),
-    filter var(--t-skel-reveal-dur) var(--t-skel-reveal-ease);
-}
-
-.board-room.t-skel-content.is-revealed {
-  opacity: 1;
-  filter: blur(0);
 }
 
 @keyframes t-skel-row-in {
@@ -612,22 +544,9 @@ html[data-theme="dark"] .board-fact { background: var(--grey); }
 
 .board-drag-ghost.is-selected { background: linear-gradient(var(--filter-chip-bg), var(--filter-chip-bg)) var(--white); }
 
-.board-room-lead {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 18px;
-  height: 18px;
-}
-
-.board-room-lead .check { cursor: pointer; }
-
 /* On a hovered row the box steps past the row's grey. */
-.board-room:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)) .check:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)):not([aria-checked="true"]) .check-box { background: var(--grey); }
 
 /* A picked room is tinted like a picked person, and hover does not add a second step. */
-.board-room.is-selected,
-.board-room.is-selected:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)) { background: var(--filter-chip-bg); }
 
 /* While rooms are picked the toolbar is their actions. Clear sits at the far end. */
 .notes-page .page-toolbar.board-picked {
@@ -651,175 +570,11 @@ html[data-theme="dark"] .board-fact { background: var(--grey); }
 
 .board-picked-clear { margin-left: auto; }
 
-.board-room-number {
-  font-weight: 500;
-  font-variant-numeric: var(--numeric);
-  white-space: nowrap;
-}
-
-.board-room-link {
-  padding: 0;
-  border: 0;
-  border-radius: 3px;
-  background: none;
-  color: inherit;
-  font-family: inherit;
-  font-size: inherit;
-  line-height: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-
-.board-room-link:is(:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)), :focus-visible) {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.board-room.is-dnd .board-room-number { color: var(--text-muted); }
-
-.board-room.is-done .board-room-number { color: var(--status-complete); }
-
-.board-room-input {
-  width: 100%;
-  min-width: 0;
-  padding: 0;
-  border: 0;
-  outline: none;
-  background: transparent;
-  box-shadow: inset 0 -1px 0 var(--black-25);
-  color: var(--black);
-  font: inherit;
-  font-weight: 500;
-}
-
-.board-room-input::placeholder { color: var(--black-25); }
-
-.board-room-type {
-  color: var(--text-muted);
-  font-size: var(--text-14);
-  font-variant-numeric: var(--numeric);
-  white-space: nowrap;
-}
-
-.board-room-service { min-width: 0; }
-
 /* The service is a choice, so it is a chip: clear at rest, the chevron and one step of fill on hover. The word stays on its column. */
-.board-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-4);
-  height: 24px;
-  margin-left: calc(-1 * var(--space-4));
-  padding: 2px 4px;
-  border-radius: 4px;
-  color: var(--black);
-  font-size: var(--text-14);
-  line-height: 20px;
-  white-space: nowrap;
-  transition: background-color var(--motion-hover) ease;
-}
-
-.board-chip .i {
-  display: none;
-  color: var(--black-50);
-}
-
-.board-chip:not(:disabled):is(:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)), [aria-expanded="true"]) { background: var(--grey); }
-
-.board-chip:not(:disabled):is(:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)), [aria-expanded="true"]) .i { display: inline; }
-
-.board-chip:disabled { cursor: inherit; }
-
-.board-room-trail {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 0 var(--space-8);
-  min-width: 0;
-  color: var(--text-muted);
-  font-size: var(--text-13);
-  font-variant-numeric: var(--numeric);
-  white-space: nowrap;
-}
-
-.board-room-indicators {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-4);
-  color: var(--urgency-high);
-}
-
-.board-room-timer {
-  color: var(--action);
-  font-weight: 500;
-}
 
 /* The checkout time as a small chip: the tag's box and ring on the sidebar grey. */
-.board-room-due {
-  display: inline-flex;
-  align-items: center;
-  box-sizing: border-box;
-  height: 20px;
-  padding: var(--space-2) var(--space-4);
-  border-radius: var(--radius-control);
-  background: var(--sidebar-grey);
-  box-shadow: inset 0 0 0 1px var(--black-12);
-  color: var(--black);
-  font-variant-numeric: var(--numeric);
-}
-
-html[data-theme="dark"] .board-room-due { background: var(--grey); }
 
 /* Notes, do not disturb, and vacant or occupied. The empty notes slot keeps the moon and the letter lined up. */
-.board-room-flags {
-  display: grid;
-  grid-template-columns: 16px 16px 18px;
-  align-items: center;
-  column-gap: 2px;
-}
-
-.board-room-note {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--text-muted);
-}
-
-.board-flag {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 16px;
-  height: 16px;
-  border-radius: 4px;
-  color: var(--black-25);
-}
-
-.board-flag:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)) { color: var(--black-50); }
-
-.board-room-moon[aria-pressed="true"] { color: var(--black); }
-
-.board-room-moon[aria-pressed="true"]:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)) { color: var(--black); }
-
-.board-stay {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 20px;
-  height: 20px;
-  border-radius: var(--radius-circle);
-  background: var(--action-tint);
-  color: var(--action);
-  font-size: var(--text-12);
-  font-weight: 600;
-  line-height: 1;
-}
-
-.board-stay[aria-pressed="true"] {
-  background: color-mix(in srgb, var(--urgency-high) 16%, transparent);
-  color: var(--urgency-high);
-}
 
 /* The mix of work under the rooms: small, muted, with the counts in the strong ink. */
 .board-split {
@@ -897,18 +652,6 @@ html[data-theme="dark"] .board-room-due { background: var(--grey); }
   font-size: var(--text-14);
   line-height: 20px;
 }
-
-html[data-theme="dark"] .board-room:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)) { background: var(--grey); }
-
-html[data-theme="dark"] .board-room.is-done,
-html[data-theme="dark"] .board-room.is-done:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)) {
-  background: color-mix(in srgb, var(--status-complete) 12%, transparent);
-}
-
-html[data-theme="dark"] .board-room.is-selected,
-html[data-theme="dark"] .board-room.is-selected:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)) { background: var(--filter-chip-bg); }
-
-html[data-theme="dark"] .board-room:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)) .check:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)):not([aria-checked="true"]) .check-box { background: var(--black-12); }
 
 html[data-theme="dark"] .board-chip:not(:disabled):is(:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)), [aria-expanded="true"]),
 html[data-theme="dark"] .board-card .widget-head .board-card-avatar { background: var(--black-12); }
@@ -1190,7 +933,6 @@ html[data-theme="dark"] .board-card .widget-head .board-card-avatar { background
   font-weight: 400;
   line-height: 16px;
 }
-.housekeeper-page .board-room-timer { font-weight: 400; }
 
 /* Apply the same scale to both detail tabs, without styling the To-dos table. */
 .housekeeper-analytics,
@@ -1678,41 +1420,6 @@ html[data-theme="dark"] .board-limits-table tr[data-selected] { background: var(
 .board-volume-overview { padding: var(--space-16); flex-shrink: 0; }
 .board-volume-link { padding: var(--space-8); border-radius: var(--radius-control); text-align: left; cursor: pointer; }
 .board-volume-link:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)) { background: var(--surface-hover); }
-
-.board-room-status {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  gap: var(--space-16);
-  width: min(820px, 100%);
-  min-width: 0;
-  min-height: 0;
-  margin-inline: auto;
-  padding: var(--space-25) var(--space-16) var(--space-16);
-}
-
-.board-room-status > .tabs-frame { align-self: flex-start; max-width: 100%; }
-
-.board-room-status-filters {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-8);
-}
-
-.board-room-status-filter-trigger.trigger {
-  flex: none;
-  width: calc(var(--space-20) * 2 + var(--space-4));
-  gap: var(--space-4);
-}
-.board-room-status-filters > .search { max-width: 100%; }
-
-.board-room-status-value {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-8);
-  color: var(--black);
-}
 
 .board-report-full { grid-column: 1 / -1; }
 .board-report-add, .board-report-roster, .board-report-recipients { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); }

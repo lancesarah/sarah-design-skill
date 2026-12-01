@@ -264,7 +264,7 @@ html[data-theme="dark"] .sheet-fade.is-list .sheet-line:hover:where(:not(:disabl
 
 .sheet-head { display: none; }
 
-.sheet-page[data-view="head"] .sheet-head {
+:is(.sheet-page[data-view="head"], .sheet-fade[data-pinned-column]) .sheet-head {
   position: sticky;
   top: 0;
   z-index: 2;
@@ -281,7 +281,7 @@ html[data-theme="dark"] .sheet-fade.is-list .sheet-line:hover:where(:not(:disabl
   font-weight: 500;
 }
 
-html[data-theme="dark"] .sheet-page[data-view="head"] .sheet-head,
+html[data-theme="dark"] :is(.sheet-page[data-view="head"], .sheet-fade[data-pinned-column]) .sheet-head,
 html[data-theme="dark"] .sheet-page .tabs-fade,
 html[data-theme="dark"] .sheet-page .page-filters .tabs,
 html[data-theme="dark"] .sheet-page .page-filters .tabs-frame {
@@ -296,7 +296,7 @@ html[data-theme="dark"] .sheet-page .tabs-bar .tab.is-hover:where(:not(:disabled
 }
 html[data-theme="dark"] .sheet-page .tabs .slide-pill { background: var(--black-12); }
 html[data-theme="dark"] .sheet-page .has-slide > .tab[aria-selected="true"] { background: transparent; }
-html[data-theme="dark"] .sheet-page[data-view="head"] .sheet-head {
+html[data-theme="dark"] :is(.sheet-page[data-view="head"], .sheet-fade[data-pinned-column]) .sheet-head {
   border-bottom-color: var(--line);
 }
 html[data-theme="dark"] .sheet-fade {
@@ -2366,3 +2366,23 @@ html[data-theme="dark"] .sheet:focus-within .sheet-type[data-type][aria-expanded
   height: var(--space-8);
   flex: none;
 }
+
+/* Optional registry behavior. The base column inset is unchanged. */
+.sheet-fade[data-pinned-column] :is(.sheet-clip, .sheet-inner, .sheet-line, .sheet-head) { overflow: visible; }
+.sheet-fade[data-pinned-column] .sheet-line > [data-pinned],
+.sheet-fade[data-pinned-column] .sheet-head > [data-pinned] {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  align-self: stretch;
+  background: var(--bg-surface);
+  box-shadow: 1px 0 var(--line);
+}
+.sheet-fade[data-pinned-column] .sheet-head > [data-pinned] { background: inherit; }
+.sheet-fade[data-pinned-column] .sheet-line:is(:hover, .is-hover) > [data-pinned] { background: var(--surface-hover); }
+.sheet-fade[data-pinned-column] .sheet.is-open .sheet-line > [data-pinned] {
+  background: linear-gradient(var(--action-tint), var(--action-tint)), var(--bg-surface);
+}
+.sheet-head > [data-align="end"],
+.sheet-line > [data-align="end"] { justify-content: flex-end; text-align: end; font-variant-numeric: tabular-nums; }
+.todo-side[data-placement="viewport"] { position: fixed; top: var(--detail-panel-top, 0px); bottom: 0; }

@@ -1,9 +1,9 @@
 "use client";
 
-import { Empty, Widget, WidgetEmpty, WidgetList, WidgetMore, WidgetRow } from "@lance-live/sds";
+import { Empty, Widget, WidgetEmpty, WidgetList, WidgetMore, LeaderboardRow, Podium } from "@lance-live/sds";
 import Link from "next/link";
 import { useState } from "react";
-import { Podium, Rank, RangeSegments, initialsFrom, type Range } from "./leaderboard";
+import { RangeSegments, initialsFrom, type Range } from "./leaderboard";
 
 /** Rooms cleaned in the window, and how many of those an inspector sent back. */
 type Housekeeper = { id: string; name: string; rooms: number; sentBack: number };
@@ -53,14 +53,13 @@ export function HousekeepingLeaderboardWidget() {
           {shown.length ? (
         <WidgetList>
           {shown.map((person, index) => (
-            <WidgetRow
+            <LeaderboardRow
               key={person.id}
               as={Link}
               href="/boards"
-              lead={<Rank place={index + 4} />}
+              place={index + 4}
               title={person.name}
               subtitle={person.sentBack ? `${person.sentBack} sent back` : "None sent back"}
-              subtitleTone="muted"
               meta={<span className="home-hk-person-left">{person.rooms} rooms</span>}
             />
           ))}

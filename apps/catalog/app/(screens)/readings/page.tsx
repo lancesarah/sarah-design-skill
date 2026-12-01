@@ -16,7 +16,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "re
 import { flushSync } from "react-dom";
 import { useNotify } from "../action-toast";
 import { FilterMenu, SearchBox } from "../chrome";
-import { ChartTooltip } from "../chart-tooltip";
+import { ChartTooltip } from "@lance-live/sds";
 import { useChartHover } from "../use-chart-hover";
 import { PageLayout, PageTitle } from "../page-layout";
 import { RecordEditor } from "./record-editor";
@@ -388,7 +388,7 @@ function ReadingChart({ measure, points }: { measure: Measure; points: Reading[]
             style={{ left: `${(xAt(index) / width) * 100}%`, top: `${(yAt(point.value) / height) * 100}%` }}
             aria-label={`${point.when}, ${point.value.toLocaleString()} ${measure.unit}`}
           >
-            <ChartTooltip label={point.when} value={`${point.value.toLocaleString()} ${measure.unit}`} />
+            <ChartTooltip popover="manual" label={point.when} value={`${point.value.toLocaleString()} ${measure.unit}`} />
           </button>
         ))}
       </div>

@@ -147,6 +147,13 @@ export function Composer({
   state,
   defaultValue = "",
   fill = false,
+  value,
+  onValueChange,
+  onSend,
+  onAdd,
+  disabled = false,
+  pending = false,
+  attachments,
 }: {
   kind?: "lance" | "message";
   placeholder: string;
@@ -156,14 +163,27 @@ export function Composer({
   defaultValue?: string;
   /** Stretch to the parent width. The gallery specimen stays at its own width. */
   fill?: boolean;
+  value?: string;
+  onValueChange?: (value: string) => void;
+  onSend?: (value: string) => void;
+  onAdd?: () => void;
+  disabled?: boolean;
+  pending?: boolean;
+  attachments?: ReactNode;
 }) {
-  const classes = ["sds", kind === "message" ? "msg" : kind, fill ? "is-fill" : "", state === "hover" ? "is-hover" : "", state === "typed" ? "is-typed" : "", defaultValue.trim() ? "has-value" : "", className]
+  const classes = ["sds", kind === "message" ? "msg" : kind, fill ? "is-fill" : "", state === "hover" ? "is-hover" : "", state === "typed" ? "is-typed" : "", (value ?? defaultValue).trim() ? "has-value" : "", className]
     .filter(Boolean)
     .join(" ");
-  return (
+  const blocked = disabled || pending;
+  const form = (
     <form
       className={classes}
-      onSubmit={(event) => event.preventDefault()}
+      aria-busy={pending || undefined}
+      onSubmit={(event) => {
+        event.preventDefault();
+        const text = String(new FormData(event.currentTarget).get("message") ?? "").trim();
+        if (!blocked && text) onSend?.(text);
+      }}
       onInput={(event) => {
         const input = event.currentTarget.querySelector("input");
         event.currentTarget.classList.toggle("has-value", Boolean(input?.value.trim()));
@@ -171,39 +191,48 @@ export function Composer({
     >
       <span className="lead">
         {photo ?? (
-          <button className="well" type="button" aria-label="Add">
+          <button className="well" type="button" aria-label="Add" disabled={blocked} onClick={onAdd}>
             <Icon name="plus" size={16} />
           </button>
         )}
-        <input aria-label={placeholder} placeholder={placeholder} defaultValue={defaultValue} />
+        <input name="message" aria-label={placeholder} placeholder={placeholder} disabled={blocked}
+          value={value} defaultValue={value === undefined ? defaultValue : undefined}
+          onChange={event => onValueChange?.(event.currentTarget.value)} />
       </span>
       {kind === "lance" ? (
         <span className="tools">
-          <button className="mode" type="button">
+          <button className="mode" type="button" disabled={blocked}>
             Normal <Icon name="chevron" size={14} />
           </button>
-          <button className={state === "typed" ? "well is-on" : "well"} type="button" aria-label="Microphone">
+          <button className={state === "typed" ? "well is-on" : "well"} type="button" aria-label="Microphone" disabled={blocked}>
             <Icon name="mic" size={16} />
           </button>
-          <button className={state === "typed" ? "well is-on" : "well"} type="submit" aria-label="Send">
+          <button className={state === "typed" ? "well is-on" : "well"} type="submit" aria-label={pending ? "Sending" : "Send"} disabled={blocked || (value !== undefined && !value.trim())}>
             <Icon name="up" size={16} />
           </button>
         </span>
       ) : (
-        <button className={state === "typed" ? "well is-on" : "well"} type="submit" aria-label="Send">
+        <button className={state === "typed" ? "well is-on" : "well"} type="submit" aria-label={pending ? "Sending" : "Send"} disabled={blocked || (value !== undefined && !value.trim())}>
           <Icon name="up" size={16} />
         </button>
       )}
     </form>
   );
+  return attachments ? <div className="sds composer-with-attachments"><div className="composer-attachments">{attachments}</div>{form}</div> : form;
 }
 
-export function LancePanel() {
+export function LancePanel({ title = "Lance", actions, children, composer, label = "Lance" }: {
+  title?: ReactNode;
+  actions?: ReactNode;
+  children?: ReactNode;
+  composer?: ReactNode;
+  label?: string;
+} = {}) {
   return (
-    <aside className="sds lance-side" aria-label="Lance">
+    <aside className="sds lance-side" aria-label={label}>
       <header className="lance-bar">
-        <span>Lance</span>
-        <span className="lance-tools">
+        <span>{title}</span>
+        {actions === undefined ? <span className="lance-tools">
           <button className="side-icon" type="button" aria-label="History">
             <Icon name="clock" size={18} />
           </button>
@@ -216,9 +245,9 @@ export function LancePanel() {
           <button className="side-icon" type="button" aria-label="Collapse chat">
             <Icon name="panel" size={18} />
           </button>
-        </span>
+        </span> : actions}
       </header>
-      <div className="lance-home">
+      {children ?? <div className="lance-home">
         <span className="lance-logo" aria-hidden="true">
           <svg width="16" height="16" viewBox="0 0 185 185">
             <path fill="currentColor" d="M0 0H39V146H185V185H39A39 39 0 0 1 0 146ZM53 0H92V93H185V132H92A39 39 0 0 1 53 93ZM106 0H145V40H185V79H145A39 39 0 0 1 106 40Z" />
@@ -237,9 +266,9 @@ export function LancePanel() {
           <Icon name="list" size={14} />
           Open the boards
         </button>
-      </div>
+      </div>}
       <div className="lance-dock">
-        <Composer kind="lance" placeholder="Ask Lance anything..." />
+        {composer ?? <Composer kind="lance" placeholder="Ask Lance anything..." />}
       </div>
     </aside>
   );

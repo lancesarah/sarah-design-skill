@@ -259,48 +259,7 @@ body.is-inbox-open .notes-page {
   width: 100%;
 }
 
-.notice-row {
-  display: grid;
-  grid-template-columns: 35px minmax(0, 1fr) auto;
-  column-gap: var(--space-12);
-  align-items: center;
-  width: 100%;
-  padding: var(--space-10) var(--space-16);
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  color: var(--black);
-  font: inherit;
-  text-align: left;
-  transition: none;
-}
-
-.notice-row:has(.notice-note) {
-  align-items: flex-start;
-}
-
-.notice-row .avatar {
-  width: 35px;
-  height: 35px;
-  border: 1px solid var(--black-12);
-  box-shadow: 0 0 0 var(--space-2) var(--white);
-}
-
-.notice-row.is-room {
-  grid-template-columns: 40px minmax(0, 1fr) auto;
-}
-
-.notice-row.is-room .avatar {
-  width: 40px;
-  height: 40px;
-  border-radius: var(--radius-control);
-}
-
 /* A group chat and a direct message are the same row. The group picture already fills 60px, and the direct row matches it. */
-.notifications-side[aria-label="Messages"] .notice-scroll .notice-row:not(.is-support),
-.notifications-side[aria-label="Messages"] .notice-measure .notice-row:not(.is-support) {
-  height: 60px;
-}
 
 .notice-row .avatar[data-dept="Front desk"],
 .thread-mark[data-dept="Front desk"] { color: var(--tag-text); background: var(--tag-bg); }
@@ -315,71 +274,7 @@ body.is-inbox-open .notes-page {
 .notice-row .avatar[data-dept="Management"],
 .thread-mark[data-dept="Management"] { color: var(--dept-management); background: var(--dept-management-bg); }
 
-.notice-row:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)) .avatar,
-.notice-row[aria-selected="true"] .avatar {
-  box-shadow: 0 0 0 var(--space-2) var(--sidebar-grey);
-}
-
-html[data-theme="dark"] .notice-row:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)) .avatar,
-html[data-theme="dark"] .notice-row[aria-selected="true"] .avatar {
-  box-shadow: 0 0 0 var(--space-2) var(--grey);
-}
-
-.notice-row:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)),
-.notice-row[aria-selected="true"] {
-  background: var(--sidebar-grey);
-}
-
-.notice-row.is-muted,
-.notice-row.is-muted .notice-title {
-  color: var(--black-50);
-}
-
-.notice-mark {
-  display: grid;
-  place-items: center;
-  width: 35px;
-  height: 35px;
-  color: var(--black-50);
-}
-
 /* The support thread is a card, set in from the sheet so its stroke does not stack on the sheet edge. */
-.notice-row.is-support {
-  width: auto;
-  margin: 1px var(--space-8) var(--space-12);
-  border-bottom: 0;
-  border-radius: var(--radius-card);
-  background: var(--sidebar-grey);
-  box-shadow: var(--stroke-card);
-}
-
-.notice-row.is-support .avatar,
-.notice-row.is-support .avatar-verified {
-  box-shadow: 0 0 0 var(--space-2) var(--sidebar-grey);
-}
-
-.notice-row.is-support .person-title {
-  gap: var(--space-2);
-}
-
-.notice-row .avatar.is-photo {
-  position: relative;
-  border: 0;
-  outline: var(--outline-image);
-  outline-offset: -1px;
-  background: transparent;
-}
-
-.notice-row .avatar.is-photo img {
-  width: 35px;
-  height: 35px;
-  border-radius: var(--radius-circle);
-  object-fit: cover;
-}
-
-html[data-theme="dark"] .notice-row .avatar.is-photo img {
-  clip-path: inset(1px round 50%);
-}
 
 .avatar-verified {
   position: absolute;
@@ -395,37 +290,6 @@ html[data-theme="dark"] .notice-row .avatar.is-photo img {
   box-shadow: 0 0 0 var(--space-2) var(--white);
 }
 
-.notice-row:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)) .avatar-verified,
-.notice-row[aria-selected="true"] .avatar-verified {
-  box-shadow: 0 0 0 var(--space-2) var(--sidebar-grey);
-}
-
-html[data-theme="dark"] .notice-row:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)) .avatar-verified,
-html[data-theme="dark"] .notice-row[aria-selected="true"] .avatar-verified {
-  box-shadow: 0 0 0 var(--space-2) var(--grey);
-}
-
-.notice-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  min-width: 0;
-}
-
-.notice-title {
-  min-width: 0;
-  overflow: hidden;
-  font-size: var(--text-14);
-  font-weight: 400;
-  line-height: 16px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.notice-title + .notice-sub {
-  margin-top: var(--space-2);
-}
-
 .notice-note {
   margin-top: calc(var(--space-4) + var(--space-2));
   padding: var(--space-8) var(--space-12);
@@ -437,63 +301,8 @@ html[data-theme="dark"] .notice-row[aria-selected="true"] .avatar-verified {
   line-height: 20px;
 }
 
-.notice-row:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)) .notice-note,
-.notice-row[aria-selected="true"] .notice-note {
-  background: var(--grey);
-}
-
-.notice-end {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: var(--space-4);
-  flex: none;
-}
-
-.notice-dot {
-  width: 8px;
-  height: 8px;
-  margin-top: 6px;
-  border-radius: var(--radius-circle);
-  background: var(--action);
-}
-
-.notice-row:not(.is-unread) .notice-dot {
-  visibility: hidden;
-}
-
-.notice-sub,
-.notice-time {
-  color: var(--text-muted);
-  font-size: var(--text-12);
-  font-weight: 400;
-  line-height: 16px;
-}
-
-.notice-sub {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.notice-time {
-  font-variant-numeric: var(--numeric);
-  line-height: 20px;
-}
-
-html[data-theme="dark"] .notice-row:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)),
-html[data-theme="dark"] .notice-row[aria-selected="true"] {
-  background: var(--grey);
-}
-
 html[data-theme="dark"] .notice-note {
   background: var(--grey);
-}
-
-html[data-theme="dark"] .notice-row:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)) .notice-note,
-html[data-theme="dark"] .notice-row[aria-selected="true"] .notice-note {
-  background: var(--black-12);
 }
 
 /* A thread opened from the messages list. The rows are comments. The field is the message composer. */
@@ -823,26 +632,8 @@ html[data-theme="dark"] .thread-person:hover:where(:not(:disabled, [aria-disable
 }
 
 /* A row to pick is the checkbox. Its parts sit on the message list's columns, so the picture lines up with the rows above and the box sits where the time does. */
-.notifications-side .notice-row.check {
-  display: grid;
-  column-gap: var(--space-12);
-}
-
-.notice-row.check .check-box {
-  grid-column: 3;
-  grid-row: 1;
-}
 
 /* A picked row takes the chip's blue, so the row and its chip above read as one choice. Hover does not add a second step, and the picture drops its ring so it sits on the tint. */
-.notice-row.check[aria-checked="true"],
-.notice-row.check[aria-checked="true"]:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)) {
-  background: var(--filter-chip-bg);
-}
-
-.notice-row.check[aria-checked="true"] .avatar,
-.notice-row.check[aria-checked="true"]:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)) .avatar {
-  box-shadow: none;
-}
 
 /* The one action on the sheet. A 1px line separates it from the list, across the full width. */
 .compose-foot {
@@ -1319,18 +1110,6 @@ html[data-theme="dark"] .ticket-row:hover:where(:not(:disabled, [aria-disabled="
 }
 
 /* Unread and the time are the message list's own end column, on the right. A ticket has three lines, so the column runs the row's full height: the dot beside the title, the time beside the email. */
-.ticket-row .notice-end {
-  align-self: stretch;
-  justify-content: space-between;
-}
-
-.ticket-row .notice-time {
-  line-height: 16px;
-}
-
-.ticket-row:not(.is-unread) .notice-dot {
-  visibility: hidden;
-}
 
 .ticket-meta {
   display: flex;
@@ -1430,14 +1209,6 @@ html[data-theme="dark"] .ticket-row:hover:where(:not(:disabled, [aria-disabled="
   font-variant-numeric: var(--numeric);
   line-height: 16px;
 }
-
-.ticket-go {
-  display: inline-flex;
-  flex: none;
-  color: var(--text-muted);
-}
-
-.ticket-go .i { transform: rotate(-90deg); }
 
 html[data-theme="dark"] .thread-detail-head .avatar:not([data-dept]):not(.is-photo) { background: var(--black-12); }
 

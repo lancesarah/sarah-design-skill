@@ -35,7 +35,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, 
 import { createPortal, flushSync } from "react-dom";
 import { putBack, useNotify } from "../action-toast";
 import { FilterMenu, SearchBox } from "../chrome";
-import { EditText } from "../edit-text";
+import { EditText } from "@lance-live/sds";
 import { EditorPick } from "../editor-pick";
 import { PageLayout, PageTitle, type TitlePage } from "../page-layout";
 

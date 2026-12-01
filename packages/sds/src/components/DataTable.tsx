@@ -91,6 +91,9 @@ export type DataColumn<T> = {
   labelInset?: number;
   /** Floor for the whole column, including the 12px clearance on both sides. */
   minWidth?: number;
+  /** Pin the first visible column in the sheet while scrolling sideways. */
+  pin?: boolean;
+  align?: "end";
   sortable?: boolean;
   sortValue?: (row: T) => string | number | null | undefined;
   render: (row: T) => ReactNode;
@@ -120,9 +123,12 @@ export type DataTableProps<T extends { id: string }> = {
    * row is always on screen.
    */
   total?: number;
-  empty?: string;
+  empty?: ReactNode;
+  /** Display a skeleton when a request has not yet returned any rows. */
+  loading?: boolean;
   selectedId?: string | null;
   onRowClick?: (row: T) => void;
+  isRowClickable?: (row: T) => boolean;
   onRowContextMenu?: (row: T, point: { x: number; y: number }) => void;
   /**
    * Right-click opens the same options menu on every table. Delete is last.
@@ -218,8 +224,10 @@ export function DataTable<T extends { id: string }>({
   variant = "sheet",
   total,
   empty = "Nothing to show",
+  loading = false,
   selectedId,
   onRowClick,
+  isRowClickable,
   onRowContextMenu,
   onDelete,
   deleteNoun = "record",
@@ -254,6 +262,8 @@ export function DataTable<T extends { id: string }>({
   const hasMenu = Boolean(onDelete || rowMenu);
   const list = variant === "list";
   const namedTable = !list && Boolean(tableLabel);
+  const pinned = !list && columns[0]?.pin;
+  const showLoading = loading && rows.length === 0;
 
   useEffect(() => {
     if (!menu) return;
@@ -416,7 +426,7 @@ export function DataTable<T extends { id: string }>({
   return (
     <>
       {measureCopy}
-      <div className={list ? "sheet-fade is-list" : "sheet-fade"}>
+      <div className={list ? "sheet-fade is-list" : "sheet-fade"} data-pinned-column={pinned || undefined}>
       <div className="sheet-scroll">
       <div
         ref={gridRef}
@@ -432,7 +442,7 @@ export function DataTable<T extends { id: string }>({
           gridTemplateColumns: tracks,
           visibility: measured ? "visible" : "hidden",
         }}
-        aria-busy={!list && !revealed && shown.length > 0 ? true : undefined}
+        aria-busy={loading || (!list && !revealed && shown.length > 0) || undefined}
       >
         {list ? null : <div className="sheet-head" role={namedTable ? "row" : undefined} style={{ margin: 0, padding: 0 }}>
           {columns.map((column, index) => {
@@ -443,7 +453,7 @@ export function DataTable<T extends { id: string }>({
               </span>
             );
             return (
-              <span key={column.id} role={namedTable ? "columnheader" : undefined} style={headerStyle()}>
+              <span key={column.id} role={namedTable ? "columnheader" : undefined} data-pinned={pinned && index === 0 || undefined} data-align={column.align} style={{ ...headerStyle(), justifyContent: column.align === "end" ? "flex-end" : undefined, textAlign: column.align }}>
                 {column.sortable && onSortChange ? (
                   <button
                     className="sheet-sort"
@@ -471,8 +481,21 @@ export function DataTable<T extends { id: string }>({
           })}
         </div>}
         <div data-sheet role={namedTable ? "rowgroup" : undefined}>
+          {showLoading ? Array.from({ length: 5 }, (_, index) => (
+            <article className="sheet" aria-hidden="true" key={index}>
+              <div className="sheet-line">
+                {columns.map((column, index) => (
+                  <div key={column.id} data-pinned={pinned && index === 0 || undefined}
+                    data-align={column.align} style={{ ...cellStyle, justifyContent: column.align === "end" ? "flex-end" : cellStyle.justifyContent }}>
+                    <SkeletonCell column={column} />
+                  </div>
+                ))}
+              </div>
+            </article>
+          )) : null}
           {shown.map((row) => {
             const selected = selectedId === row.id;
+            const clickable = !!onRowClick && (isRowClickable?.(row) ?? true);
             const openRow = (event: { target: EventTarget | null }) => {
               if (!onRowClick) return;
               const target = event.target as HTMLElement | null;
@@ -486,7 +509,7 @@ export function DataTable<T extends { id: string }>({
               onRowClick?.(row);
             };
             const cells = columns.map((column, index) => (
-              <div key={column.id} role={namedTable ? "cell" : undefined} data-text={column.text} data-ink={column.ink} style={{ ...cellStyle, ...(list ? { alignItems: "center", alignSelf: "center" } : {}), ["--sk-i" as string]: index, whiteSpace: column.textDisplay === "wrap" ? "normal" : undefined }}>
+              <div key={column.id} role={namedTable ? "cell" : undefined} data-text={column.text} data-ink={column.ink} data-pinned={pinned && index === 0 || undefined} data-align={column.align} style={{ ...cellStyle, ...(column.align === "end" ? { justifyContent: "flex-end", textAlign: "end" } as const : {}), ...(list ? { alignItems: "center", alignSelf: "center" } : {}), ["--sk-i" as string]: index, whiteSpace: column.textDisplay === "wrap" ? "normal" : undefined }}>
                 {!list && skeletonOn ? (
                   <span className={revealed ? "sheet-placeholder" : "sheet-placeholder is-pulsing"} aria-hidden="true">
                     <SkeletonCell column={column} />
@@ -498,7 +521,7 @@ export function DataTable<T extends { id: string }>({
               </div>
             ));
             const lineClass = ["sheet-line", revealed ? "is-revealed" : "", hoveredId === row.id ? "is-hover" : ""].filter(Boolean).join(" ");
-            const lineStyle: CSSProperties = { paddingBlock: list ? 0 : "var(--space-8)", paddingInline: 0, alignItems: list ? "center" : "start", ...(onRowClick ? { cursor: "pointer" } : {}) };
+            const lineStyle: CSSProperties = { paddingBlock: list ? 0 : "var(--space-8)", paddingInline: 0, alignItems: list ? "center" : "start", ...(clickable ? { cursor: "pointer" } : {}) };
             const onContextMenu = (event: MouseEvent) => {
               const target = event.target;
               if (target instanceof Element && target.closest("input, textarea, .menu")) return;
@@ -513,9 +536,9 @@ export function DataTable<T extends { id: string }>({
                 className={lineClass}
                 role={namedTable ? "row" : undefined}
                 style={lineStyle}
-                tabIndex={onRowClick ? 0 : undefined}
-                onClick={onRowClick ? openRow : undefined}
-                onKeyDown={onRowClick ? onKeyDown : undefined}
+                tabIndex={clickable ? 0 : undefined}
+                onClick={clickable ? openRow : undefined}
+                onKeyDown={clickable ? onKeyDown : undefined}
                 onContextMenu={onContextMenu}
               >
                 {cells}
@@ -536,11 +559,13 @@ export function DataTable<T extends { id: string }>({
             return <Fragment key={row.id}>{wrapRow ? wrapRow(row, article) : article}</Fragment>;
           })}
         </div>
-        {measured && shown.length === 0 ? <p className="sheet-empty">{empty}</p> : null}
+        {measured && shown.length === 0 && !showLoading
+          ? typeof empty === "string" ? <p className="sheet-empty">{empty}</p> : <div className="sheet-empty">{empty}</div>
+          : null}
       </div>
       </div>
     </div>
-    {list || total == null ? null : (
+    {list || total == null || showLoading ? null : (
     <p className="count sheet-count">
       Showing {shown.length} of {total}
     </p>

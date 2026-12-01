@@ -92,6 +92,11 @@ export const SOURCES = {
   header: [c("Header")],
   sidebar: [c("Sidebar"), c("Pin", "Pin")],
   tabs: [c("Tabs")],
+  "shared-navigation": [c("Navigation patterns")],
+  "register-controls": [c("Register controls")],
+  "shared-records": [c("Records and scheduling")],
+  "shared-reporting": [c("Reporting components")],
+  "operations-patterns": [c("Operations patterns")],
   icons: [{ file: "polish", heading: "Icons" }, { file: "guardRails", heading: "One icon construction" }],
 };
 

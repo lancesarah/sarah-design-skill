@@ -10,7 +10,7 @@ export { Chip, type ChipProps } from "./components/Chip";
 export { DepartmentChip, DEPARTMENTS, type DepartmentValue } from "./components/DepartmentChip";
 export { TextIcon, type TextIconProps } from "./components/TextIcon";
 export { IconButton, type IconButtonProps } from "./components/IconButton";
-export { Menu, type MenuItem, type MenuProps } from "./components/Menu";
+export { Menu, type MenuItem, type MenuGroup, type MenuProps } from "./components/Menu";
 export { ViewedMenu, type Viewer } from "./components/ViewedMenu";
 export { OverlayMenu, menuPoint, placeAtPoint, placeMenu, type MenuPoint } from "./components/OverlayMenu";
 export { ConfirmDialog } from "./components/ConfirmDialog";
@@ -102,3 +102,14 @@ export { TimePicker, formatTime, type TimePickerProps } from "./components/TimeP
 export { InfoTooltip } from "./components/InfoTooltip";
 export { TooltipTarget, placeTooltip, showTooltip, hideTooltip } from "./components/TooltipTarget";
 export { FilterPicker, type FilterChoices } from "./components/FilterPicker";
+export { DateRangePicker, PeriodControl, formatDateRange, presetRange, type DatePreset, type DateRangePickerProps, type DateRangeValue, type PeriodSelection } from "./components/DateRangePicker";
+export { FilterRow, type AppliedFilter } from "./components/FilterRow";
+export { ActionMenu, RoomPicker, type ActionMenuItem } from "./components/ActionMenu";
+export {
+  ChartTooltip, InlineRetry, LegendKey, MapFrame, MapLegend, MapPin, MapSelection,
+  MetricDelta, ProportionDonut, ValueBar, WidgetSkeleton, type ChartTooltipRow, type DonutSegment,
+} from "./components/Reporting";
+export {
+  BoardRoomRow, ConversationRow, EditText, LeaderboardRow, Podium, Rank,
+  ScheduleFields, SidebarDrawer, SourceCitation, SourcePreview, type PodiumEntry,
+} from "./components/OperationalPatterns";

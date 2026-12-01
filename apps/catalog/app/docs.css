@@ -405,3 +405,10 @@
     scale: 1;
   }
 }
+
+.shared-example-stack { display: grid; gap: var(--space-12); width: min(100%, 560px); min-width: 0; }
+.shared-example-controls { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-8); }
+.shared-example-map { width: min(100%, 520px); }
+.shared-example-map-canvas { min-height: 220px; display: grid; place-items: center; }
+.shared-example-register { width: min(100%, 420px); min-width: 0; }
+.shared-example-citation { padding: var(--space-16); }

@@ -1,5 +1,6 @@
 "use client";
 
+import { BoardRoomRow } from "@lance-live/sds";
 import { Avatar, Checkbox, Icon, IconButton, WidgetNote, WidgetSummary, TooltipTarget } from "@lance-live/sds";
 import { useEffect, useId, useRef, useState, type CSSProperties, type DragEvent, type MouseEvent, type ReactNode } from "react";
 import { useGrowClip } from "../inset-card";
@@ -153,10 +154,9 @@ export function RoomRow({
     blankImage.src = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
   }, []);
   return (
-    <li>
-      <div
-        className={["board-room", done ? "is-done" : "", room.dnd ? "is-dnd" : "", selected ? "is-selected" : "", dragging ? "is-dragging" : "", motion ? `is-${motion}` : "", motion === "arriving" ? "t-skel-content is-revealed" : ""].filter(Boolean).join(" ")}
-        data-readonly={readOnly || undefined}
+      <BoardRoomRow
+        className={[done ? "is-done" : "", room.dnd ? "is-dnd" : "", selected ? "is-selected" : "", dragging ? "is-dragging" : "", motion ? `is-${motion}` : "", motion === "arriving" ? "t-skel-content is-revealed" : ""].filter(Boolean).join(" ")}
+        readOnly={readOnly}
         style={motion ? ({ "--sk-i": order } as CSSProperties) : undefined}
         draggable={!readOnly && !editing && !motion}
         onClick={(event) => {
@@ -174,9 +174,7 @@ export function RoomRow({
         onDragEnd={onDragEnd}
         onContextMenu={onContextMenu}
         aria-label={`Room ${room.number || "new"}, ${typeLabel(room.type)}, ${serviceLabel(room.service)}, ${room.occupied ? "occupied" : "vacant"}, ${stateWords(room, role)}${room.dueOut ? `, checkout at ${room.dueOut}` : ""}`}
-      >
-        <span className="board-room-lead">
-          {readOnly ? null : <Checkbox
+        selection={<Checkbox
             checked={selected}
             aria-label={`Select room ${room.number || "new"}`}
             onClick={(event) => {
@@ -184,8 +182,7 @@ export function RoomRow({
               if (!readOnly) onSelect?.(!selected, event.shiftKey);
             }}
           />}
-        </span>
-        {editing ? (
+        number={editing ? (
           <input
             className="board-room-number board-room-input"
             autoFocus
@@ -203,9 +200,8 @@ export function RoomRow({
             {room.number}
           </button>
         )}
-        <span className="board-room-type">{typeLabel(room.type)}</span>
-        <span className="board-room-service">
-          <button
+        roomType={typeLabel(room.type)}
+        service={<button
             type="button"
             className="board-chip"
             aria-haspopup="menu"
@@ -216,10 +212,8 @@ export function RoomRow({
           >
             {serviceShort(room.service)}
             {role === "inspector" ? null : <Icon name="chevron" size={10} />}
-          </button>
-        </span>
-        <span className="board-room-trail">
-          {room.pet || !!room.minibarTaken?.length ? (
+          </button>}
+        indicators={room.pet || !!room.minibarTaken?.length ? (
             <span className="board-room-indicators">
               {room.pet && (
                 <Tipped label="Guest has a pet" focusable>
@@ -233,9 +227,8 @@ export function RoomRow({
               )}
             </span>
           ) : null}
-          <RoomFact room={room} />
-        </span>
-        <span className="board-room-flags">
+        fact={<RoomFact room={room} />}
+        flags={<>
           {room.notes ? (
             <span className="board-room-note" title={room.notes} aria-label={`Note: ${room.notes}`}>
               <Icon name="bubble" size={12} />
@@ -269,9 +262,8 @@ export function RoomRow({
           >
             {room.occupied ? "O" : "V"}
           </button>
-        </span>
-      </div>
-    </li>
+        </>}
+      />
   );
 }
 

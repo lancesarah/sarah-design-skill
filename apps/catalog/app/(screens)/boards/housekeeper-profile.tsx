@@ -6,7 +6,7 @@ import { HousekeeperSettings } from "./housekeeper-settings";
 import { PageLayout, PageTitle } from "../page-layout";
 import { OpenDirectMessageContext } from "../shell-panels";
 import { formatDuration, isDone, type Room, type Staff } from "./data";
-import { ChartTooltip } from "../chart-tooltip";
+import { ChartTooltip } from "@lance-live/sds";
 import { useChartHover } from "../use-chart-hover";
 import { Stars } from "../home/voice-widget";
 import { WidgetBarChart } from "../home/activity-widget";
@@ -186,7 +186,7 @@ function PaceChart({ points }: { points: number[] }) {
     {[start, start + (end - start) / 2, end].map((at, i) => <text key={i} x={x(at)} y="216" textAnchor={i === 0 ? "start" : i === 2 ? "end" : "middle"}>{timeFormat.format(at).replace(/\s/g, "")}</text>)}
   </svg><span className="readings-guide" hidden />
     <div className="readings-points">{points.map((at, i) => <button type="button" key={`${at}-${i}`} data-chart-point className="readings-point tip-host" style={{ left: `${x(at) / 340 * 100}%`, top: `${y(i + 1) / 220 * 100}%` }} aria-label={`${timeFormat.format(at).replace(/\s/g, "")}, ${i + 1} ${i ? "rooms" : "room"} completed`}>
-      <ChartTooltip label={timeFormat.format(at).replace(/\s/g, "")} value={`${i + 1} ${i ? "rooms" : "room"} completed`} />
+      <ChartTooltip popover="manual" label={timeFormat.format(at).replace(/\s/g, "")} value={`${i + 1} ${i ? "rooms" : "room"} completed`} />
     </button>)}</div>
   </div>;
 }

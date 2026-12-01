@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { DocsContext, type DocsView } from "./docs-example";
 import { GallerySections } from "./gallery";
+import { ComponentExamples } from "./component-examples";
 import { Specimens, ThemeToggle } from "./specimens";
 
 type Item = { id: string; label: string };
@@ -116,6 +117,16 @@ const NAV: Group[] = [
           { id: "header", label: "Header" },
           { id: "sidebar", label: "Sidebar" },
           { id: "tabs", label: "Tabs" },
+        ],
+      },
+      {
+        label: "Shared patterns",
+        items: [
+          { id: "shared-navigation", label: "Navigation patterns" },
+          { id: "register-controls", label: "Register controls" },
+          { id: "shared-records", label: "Records and scheduling" },
+          { id: "shared-reporting", label: "Reporting components" },
+          { id: "operations-patterns", label: "Operations patterns" },
         ],
       },
       {
@@ -279,6 +290,7 @@ export function DocsShell() {
               },
             }}
           >
+            <ComponentExamples page={page} />
             <Specimens page={page} />
             <GallerySections page={page} />
           </DocsContext.Provider>

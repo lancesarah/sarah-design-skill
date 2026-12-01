@@ -1625,48 +1625,7 @@ body.is-inbox-open :where(.sds) .notes-page, body.is-inbox-open :where(.sds).not
   width: 100%;
 }
 
-:where(.sds) .notice-row, :where(.sds).notice-row {
-  display: grid;
-  grid-template-columns: 35px minmax(0, 1fr) auto;
-  column-gap: var(--space-12);
-  align-items: center;
-  width: 100%;
-  padding: var(--space-10) var(--space-16);
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  color: var(--black);
-  font: inherit;
-  text-align: left;
-  transition: none;
-}
-
-:where(.sds) .notice-row:has(.notice-note), :where(.sds).notice-row:has(.notice-note) {
-  align-items: flex-start;
-}
-
-:where(.sds) .notice-row .avatar, :where(.sds).notice-row .avatar {
-  width: 35px;
-  height: 35px;
-  border: 1px solid var(--black-12);
-  box-shadow: 0 0 0 var(--space-2) var(--white);
-}
-
-:where(.sds) .notice-row.is-room, :where(.sds).notice-row.is-room {
-  grid-template-columns: 40px minmax(0, 1fr) auto;
-}
-
-:where(.sds) .notice-row.is-room .avatar, :where(.sds).notice-row.is-room .avatar {
-  width: 40px;
-  height: 40px;
-  border-radius: var(--radius-control);
-}
-
 /* A group chat and a direct message are the same row. The group picture already fills 60px, and the direct row matches it. */
-:where(.sds) .notifications-side[aria-label="Messages"] .notice-scroll .notice-row:not(.is-support), :where(.sds).notifications-side[aria-label="Messages"] .notice-scroll .notice-row:not(.is-support),
-:where(.sds) .notifications-side[aria-label="Messages"] .notice-measure .notice-row:not(.is-support), :where(.sds).notifications-side[aria-label="Messages"] .notice-measure .notice-row:not(.is-support) {
-  height: 60px;
-}
 
 :where(.sds) .notice-row .avatar[data-dept="Front desk"], :where(.sds).notice-row .avatar[data-dept="Front desk"],
 :where(.sds) .thread-mark[data-dept="Front desk"], :where(.sds).thread-mark[data-dept="Front desk"] { color: var(--tag-text); background: var(--tag-bg); }
@@ -1681,68 +1640,7 @@ body.is-inbox-open :where(.sds) .notes-page, body.is-inbox-open :where(.sds).not
 :where(.sds) .notice-row .avatar[data-dept="Management"], :where(.sds).notice-row .avatar[data-dept="Management"],
 :where(.sds) .thread-mark[data-dept="Management"], :where(.sds).thread-mark[data-dept="Management"] { color: var(--dept-management); background: var(--dept-management-bg); }
 
-:where(.sds) .notice-row:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)) .avatar, :where(.sds).notice-row:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)) .avatar, :where(.sds) .notice-row[aria-selected="true"] .avatar, :where(.sds).notice-row[aria-selected="true"] .avatar {
-  box-shadow: 0 0 0 var(--space-2) var(--sidebar-grey);
-}
-
-html[data-theme="dark"] :where(.sds) .notice-row:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)) .avatar, html[data-theme="dark"] :where(.sds).notice-row:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)) .avatar, html[data-theme="dark"] :where(.sds) .notice-row[aria-selected="true"] .avatar, html[data-theme="dark"] :where(.sds).notice-row[aria-selected="true"] .avatar {
-  box-shadow: 0 0 0 var(--space-2) var(--grey);
-}
-
-:where(.sds) .notice-row:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)), :where(.sds).notice-row:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)), :where(.sds) .notice-row[aria-selected="true"], :where(.sds).notice-row[aria-selected="true"] {
-  background: var(--sidebar-grey);
-}
-
-:where(.sds) .notice-row.is-muted, :where(.sds).notice-row.is-muted,
-:where(.sds) .notice-row.is-muted .notice-title, :where(.sds).notice-row.is-muted .notice-title {
-  color: var(--black-50);
-}
-
-:where(.sds) .notice-mark, :where(.sds).notice-mark {
-  display: grid;
-  place-items: center;
-  width: 35px;
-  height: 35px;
-  color: var(--black-50);
-}
-
 /* The support thread is a card, set in from the sheet so its stroke does not stack on the sheet edge. */
-:where(.sds) .notice-row.is-support, :where(.sds).notice-row.is-support {
-  width: auto;
-  margin: 1px var(--space-8) var(--space-12);
-  border-bottom: 0;
-  border-radius: var(--radius-card);
-  background: var(--sidebar-grey);
-  box-shadow: var(--stroke-card);
-}
-
-:where(.sds) .notice-row.is-support .avatar, :where(.sds).notice-row.is-support .avatar,
-:where(.sds) .notice-row.is-support .avatar-verified, :where(.sds).notice-row.is-support .avatar-verified {
-  box-shadow: 0 0 0 var(--space-2) var(--sidebar-grey);
-}
-
-:where(.sds) .notice-row.is-support .person-title, :where(.sds).notice-row.is-support .person-title {
-  gap: var(--space-2);
-}
-
-:where(.sds) .notice-row .avatar.is-photo, :where(.sds).notice-row .avatar.is-photo {
-  position: relative;
-  border: 0;
-  outline: var(--outline-image);
-  outline-offset: -1px;
-  background: transparent;
-}
-
-:where(.sds) .notice-row .avatar.is-photo img, :where(.sds).notice-row .avatar.is-photo img {
-  width: 35px;
-  height: 35px;
-  border-radius: var(--radius-circle);
-  object-fit: cover;
-}
-
-html[data-theme="dark"] :where(.sds) .notice-row .avatar.is-photo img, html[data-theme="dark"] :where(.sds).notice-row .avatar.is-photo img {
-  clip-path: inset(1px round 50%);
-}
 
 :where(.sds) .avatar-verified, :where(.sds).avatar-verified {
   position: absolute;
@@ -1758,35 +1656,6 @@ html[data-theme="dark"] :where(.sds) .notice-row .avatar.is-photo img, html[data
   box-shadow: 0 0 0 var(--space-2) var(--white);
 }
 
-:where(.sds) .notice-row:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)) .avatar-verified, :where(.sds).notice-row:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)) .avatar-verified, :where(.sds) .notice-row[aria-selected="true"] .avatar-verified, :where(.sds).notice-row[aria-selected="true"] .avatar-verified {
-  box-shadow: 0 0 0 var(--space-2) var(--sidebar-grey);
-}
-
-html[data-theme="dark"] :where(.sds) .notice-row:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)) .avatar-verified, html[data-theme="dark"] :where(.sds).notice-row:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)) .avatar-verified, html[data-theme="dark"] :where(.sds) .notice-row[aria-selected="true"] .avatar-verified, html[data-theme="dark"] :where(.sds).notice-row[aria-selected="true"] .avatar-verified {
-  box-shadow: 0 0 0 var(--space-2) var(--grey);
-}
-
-:where(.sds) .notice-copy, :where(.sds).notice-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  min-width: 0;
-}
-
-:where(.sds) .notice-title, :where(.sds).notice-title {
-  min-width: 0;
-  overflow: hidden;
-  font-size: var(--text-14);
-  font-weight: 400;
-  line-height: 16px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-:where(.sds) .notice-title + .notice-sub, :where(.sds).notice-title + .notice-sub {
-  margin-top: var(--space-2);
-}
-
 :where(.sds) .notice-note, :where(.sds).notice-note {
   margin-top: calc(var(--space-4) + var(--space-2));
   padding: var(--space-8) var(--space-12);
@@ -1798,60 +1667,8 @@ html[data-theme="dark"] :where(.sds) .notice-row:hover:where(:not(:disabled, [ar
   line-height: 20px;
 }
 
-:where(.sds) .notice-row:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)) .notice-note, :where(.sds).notice-row:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)) .notice-note, :where(.sds) .notice-row[aria-selected="true"] .notice-note, :where(.sds).notice-row[aria-selected="true"] .notice-note {
-  background: var(--grey);
-}
-
-:where(.sds) .notice-end, :where(.sds).notice-end {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: var(--space-4);
-  flex: none;
-}
-
-:where(.sds) .notice-dot, :where(.sds).notice-dot {
-  width: 8px;
-  height: 8px;
-  margin-top: 6px;
-  border-radius: var(--radius-circle);
-  background: var(--action);
-}
-
-:where(.sds) .notice-row:not(.is-unread) .notice-dot, :where(.sds).notice-row:not(.is-unread) .notice-dot {
-  visibility: hidden;
-}
-
-:where(.sds) .notice-sub, :where(.sds).notice-sub,
-:where(.sds) .notice-time, :where(.sds).notice-time {
-  color: var(--text-muted);
-  font-size: var(--text-12);
-  font-weight: 400;
-  line-height: 16px;
-}
-
-:where(.sds) .notice-sub, :where(.sds).notice-sub {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-:where(.sds) .notice-time, :where(.sds).notice-time {
-  font-variant-numeric: var(--numeric);
-  line-height: 20px;
-}
-
-html[data-theme="dark"] :where(.sds) .notice-row:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)), html[data-theme="dark"] :where(.sds).notice-row:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)), html[data-theme="dark"] :where(.sds) .notice-row[aria-selected="true"], html[data-theme="dark"] :where(.sds).notice-row[aria-selected="true"] {
-  background: var(--grey);
-}
-
 html[data-theme="dark"] :where(.sds) .notice-note, html[data-theme="dark"] :where(.sds).notice-note {
   background: var(--grey);
-}
-
-html[data-theme="dark"] :where(.sds) .notice-row:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)) .notice-note, html[data-theme="dark"] :where(.sds).notice-row:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)) .notice-note, html[data-theme="dark"] :where(.sds) .notice-row[aria-selected="true"] .notice-note, html[data-theme="dark"] :where(.sds).notice-row[aria-selected="true"] .notice-note {
-  background: var(--black-12);
 }
 
 /* A thread opened from the messages list. The rows are comments. The field is the message composer. */
@@ -2179,26 +1996,8 @@ html[data-theme="dark"] :where(.sds) .thread-person:hover:where(:not(:disabled, 
 }
 
 /* A row to pick is the checkbox. Its parts sit on the message list's columns, so the picture lines up with the rows above and the box sits where the time does. */
-:where(.sds) .notifications-side .notice-row.check, :where(.sds).notifications-side .notice-row.check {
-  display: grid;
-  column-gap: var(--space-12);
-}
-
-:where(.sds) .notice-row.check .check-box, :where(.sds).notice-row.check .check-box {
-  grid-column: 3;
-  grid-row: 1;
-}
 
 /* A picked row takes the chip's blue, so the row and its chip above read as one choice. Hover does not add a second step, and the picture drops its ring so it sits on the tint. */
-:where(.sds) .notice-row.check[aria-checked="true"], :where(.sds).notice-row.check[aria-checked="true"],
-:where(.sds) .notice-row.check[aria-checked="true"]:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)), :where(.sds).notice-row.check[aria-checked="true"]:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)) {
-  background: var(--filter-chip-bg);
-}
-
-:where(.sds) .notice-row.check[aria-checked="true"] .avatar, :where(.sds).notice-row.check[aria-checked="true"] .avatar,
-:where(.sds) .notice-row.check[aria-checked="true"]:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)) .avatar, :where(.sds).notice-row.check[aria-checked="true"]:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)) .avatar {
-  box-shadow: none;
-}
 
 /* The one action on the sheet. A 1px line separates it from the list, across the full width. */
 :where(.sds) .compose-foot, :where(.sds).compose-foot {
@@ -2675,18 +2474,6 @@ html[data-theme="dark"] :where(.sds) .ticket-row:hover:where(:not(:disabled, [ar
 }
 
 /* Unread and the time are the message list's own end column, on the right. A ticket has three lines, so the column runs the row's full height: the dot beside the title, the time beside the email. */
-:where(.sds) .ticket-row .notice-end, :where(.sds).ticket-row .notice-end {
-  align-self: stretch;
-  justify-content: space-between;
-}
-
-:where(.sds) .ticket-row .notice-time, :where(.sds).ticket-row .notice-time {
-  line-height: 16px;
-}
-
-:where(.sds) .ticket-row:not(.is-unread) .notice-dot, :where(.sds).ticket-row:not(.is-unread) .notice-dot {
-  visibility: hidden;
-}
 
 :where(.sds) .ticket-meta, :where(.sds).ticket-meta {
   display: flex;
@@ -2786,14 +2573,6 @@ html[data-theme="dark"] :where(.sds) .ticket-row:hover:where(:not(:disabled, [ar
   font-variant-numeric: var(--numeric);
   line-height: 16px;
 }
-
-:where(.sds) .ticket-go, :where(.sds).ticket-go {
-  display: inline-flex;
-  flex: none;
-  color: var(--text-muted);
-}
-
-:where(.sds) .ticket-go .i, :where(.sds).ticket-go .i { transform: rotate(-90deg); }
 
 html[data-theme="dark"] :where(.sds) .thread-detail-head .avatar:not([data-dept]):not(.is-photo), html[data-theme="dark"] :where(.sds).thread-detail-head .avatar:not([data-dept]):not(.is-photo) { background: var(--black-12); }
 
@@ -4085,7 +3864,7 @@ html[data-theme="dark"] :where(.sds) .sheet-fade.is-list .sheet-line:hover:where
 
 :where(.sds) .sheet-head, :where(.sds).sheet-head { display: none; }
 
-:where(.sds) .sheet-page[data-view="head"] .sheet-head, :where(.sds).sheet-page[data-view="head"] .sheet-head {
+:where(.sds) :is(.sheet-page[data-view="head"], .sheet-fade[data-pinned-column]) .sheet-head, :where(.sds):is(.sheet-page[data-view="head"], .sheet-fade[data-pinned-column]) .sheet-head {
   position: sticky;
   top: 0;
   z-index: 2;
@@ -4102,10 +3881,7 @@ html[data-theme="dark"] :where(.sds) .sheet-fade.is-list .sheet-line:hover:where
   font-weight: 500;
 }
 
-html[data-theme="dark"] :where(.sds) .sheet-page[data-view="head"] .sheet-head, html[data-theme="dark"] :where(.sds).sheet-page[data-view="head"] .sheet-head,
-html[data-theme="dark"] :where(.sds) .sheet-page .tabs-fade, html[data-theme="dark"] :where(.sds).sheet-page .tabs-fade,
-html[data-theme="dark"] :where(.sds) .sheet-page .page-filters .tabs, html[data-theme="dark"] :where(.sds).sheet-page .page-filters .tabs,
-html[data-theme="dark"] :where(.sds) .sheet-page .page-filters .tabs-frame, html[data-theme="dark"] :where(.sds).sheet-page .page-filters .tabs-frame {
+html[data-theme="dark"] :where(.sds) :is(.sheet-page[data-view="head"], .sheet-fade[data-pinned-column]) .sheet-head, html[data-theme="dark"] :where(.sds):is(.sheet-page[data-view="head"], .sheet-fade[data-pinned-column]) .sheet-head, html[data-theme="dark"] :where(.sds) .sheet-page .tabs-fade, html[data-theme="dark"] :where(.sds).sheet-page .tabs-fade, html[data-theme="dark"] :where(.sds) .sheet-page .page-filters .tabs, html[data-theme="dark"] :where(.sds).sheet-page .page-filters .tabs, html[data-theme="dark"] :where(.sds) .sheet-page .page-filters .tabs-frame, html[data-theme="dark"] :where(.sds).sheet-page .page-filters .tabs-frame {
   background: var(--grey);
 }
 html[data-theme="dark"] :where(.sds) .sheet-page .tabs-fade, html[data-theme="dark"] :where(.sds).sheet-page .tabs-fade,
@@ -4117,7 +3893,7 @@ html[data-theme="dark"] :where(.sds) .sheet-page .tabs-bar .tab.is-hover:where(:
 }
 html[data-theme="dark"] :where(.sds) .sheet-page .tabs .slide-pill, html[data-theme="dark"] :where(.sds).sheet-page .tabs .slide-pill { background: var(--black-12); }
 html[data-theme="dark"] :where(.sds) .sheet-page .has-slide > .tab[aria-selected="true"], html[data-theme="dark"] :where(.sds).sheet-page .has-slide > .tab[aria-selected="true"] { background: transparent; }
-html[data-theme="dark"] :where(.sds) .sheet-page[data-view="head"] .sheet-head, html[data-theme="dark"] :where(.sds).sheet-page[data-view="head"] .sheet-head {
+html[data-theme="dark"] :where(.sds) :is(.sheet-page[data-view="head"], .sheet-fade[data-pinned-column]) .sheet-head, html[data-theme="dark"] :where(.sds):is(.sheet-page[data-view="head"], .sheet-fade[data-pinned-column]) .sheet-head {
   border-bottom-color: var(--line);
 }
 html[data-theme="dark"] :where(.sds) .sheet-fade, html[data-theme="dark"] :where(.sds).sheet-fade {
@@ -6091,6 +5867,26 @@ html[data-theme="dark"] :where(.sds) .sheet-type[data-type]:hover:where(:not(:di
   height: var(--space-8);
   flex: none;
 }
+
+/* Optional registry behavior. The base column inset is unchanged. */
+:where(.sds) .sheet-fade[data-pinned-column] :is(.sheet-clip, .sheet-inner, .sheet-line, .sheet-head), :where(.sds).sheet-fade[data-pinned-column] :is(.sheet-clip, .sheet-inner, .sheet-line, .sheet-head) { overflow: visible; }
+:where(.sds) .sheet-fade[data-pinned-column] .sheet-line > [data-pinned], :where(.sds).sheet-fade[data-pinned-column] .sheet-line > [data-pinned],
+:where(.sds) .sheet-fade[data-pinned-column] .sheet-head > [data-pinned], :where(.sds).sheet-fade[data-pinned-column] .sheet-head > [data-pinned] {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  align-self: stretch;
+  background: var(--bg-surface);
+  box-shadow: 1px 0 var(--line);
+}
+:where(.sds) .sheet-fade[data-pinned-column] .sheet-head > [data-pinned], :where(.sds).sheet-fade[data-pinned-column] .sheet-head > [data-pinned] { background: inherit; }
+:where(.sds) .sheet-fade[data-pinned-column] .sheet-line:is(:hover, .is-hover) > [data-pinned], :where(.sds).sheet-fade[data-pinned-column] .sheet-line:is(:hover, .is-hover) > [data-pinned] { background: var(--surface-hover); }
+:where(.sds) .sheet-fade[data-pinned-column] .sheet.is-open .sheet-line > [data-pinned], :where(.sds).sheet-fade[data-pinned-column] .sheet.is-open .sheet-line > [data-pinned] {
+  background: linear-gradient(var(--action-tint), var(--action-tint)), var(--bg-surface);
+}
+:where(.sds) .sheet-head > [data-align="end"], :where(.sds).sheet-head > [data-align="end"],
+:where(.sds) .sheet-line > [data-align="end"], :where(.sds).sheet-line > [data-align="end"] { justify-content: flex-end; text-align: end; font-variant-numeric: tabular-nums; }
+:where(.sds) .todo-side[data-placement="viewport"], :where(.sds).todo-side[data-placement="viewport"] { position: fixed; top: var(--detail-panel-top, 0px); bottom: 0; }
 
 /* Complaints. The sheet, sidebar, and Lance panel stay the shared components.
    This file only changes the columns the queue scans. */
@@ -9220,81 +9016,6 @@ html[data-theme="dark"] :where(.sds) button.home-map-room:not(.is-occupied):hove
   font-variant-numeric: var(--numeric);
 }
 :where(.sds) .home-ring-late, :where(.sds).home-ring-late { margin-top: var(--space-4); }
-/* Leaderboards: the top three stand on a podium, second, first, third. The steps are one fill step from the card and stand on its rule. */
-:where(.sds) .home-podium, :where(.sds).home-podium {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: end;
-  gap: var(--space-8);
-  margin: 0;
-  padding: var(--space-20) var(--space-16) 0;
-  border-bottom: 1px solid var(--grey);
-  list-style: none;
-}
-:where(.sds) .home-podium-place, :where(.sds).home-podium-place {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-width: 0;
-  text-align: center;
-}
-:where(.sds) .home-podium-place.is-1, :where(.sds).home-podium-place.is-1 { order: 2; }
-:where(.sds) .home-podium-place.is-2, :where(.sds).home-podium-place.is-2 { order: 1; }
-:where(.sds) .home-podium-place.is-3, :where(.sds).home-podium-place.is-3 { order: 3; }
-:where(.sds) .home-podium-name, :where(.sds).home-podium-name {
-  max-width: 100%;
-  margin-top: var(--space-8);
-  overflow: hidden;
-  color: var(--black);
-  font-size: var(--text-14);
-  font-weight: 500;
-  line-height: 20px;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-:where(.sds) .home-podium-score, :where(.sds).home-podium-score {
-  color: var(--text-muted);
-  font-size: var(--text-12);
-  line-height: 16px;
-  font-variant-numeric: var(--numeric);
-}
-:where(.sds) .home-podium-step, :where(.sds).home-podium-step {
-  display: grid;
-  place-items: center;
-  width: 100%;
-  margin-top: var(--space-12);
-  border-radius: 6px 6px 0 0;
-  background: var(--sidebar-grey);
-  color: var(--black-25);
-  font-size: var(--text-20);
-  font-weight: 500;
-}
-:where(.sds) .is-1 > .home-podium-step, :where(.sds).is-1 > .home-podium-step { height: 64px; }
-:where(.sds) .is-2 > .home-podium-step, :where(.sds).is-2 > .home-podium-step { height: 44px; }
-:where(.sds) .is-3 > .home-podium-step, :where(.sds).is-3 > .home-podium-step { height: 32px; }
-html[data-theme="dark"] :where(.sds) .home-podium-step, html[data-theme="dark"] :where(.sds).home-podium-step { background: var(--grey); }
-/* First place takes the filter chip's blue, the one tint the system has. */
-:where(.sds) .is-1 > .home-podium-step, :where(.sds).is-1 > .home-podium-step,
-html[data-theme="dark"] :where(.sds) .is-1 > .home-podium-step, html[data-theme="dark"] :where(.sds).is-1 > .home-podium-step {
-  border: 1px solid var(--action);
-  border-bottom: 0;
-  background: var(--filter-chip-bg);
-  color: var(--action);
-  box-shadow: var(--shadow-card);
-}
-/* The named avatar's ring, as in a widget row. First place lifts off the card with the card shadow. */
-:where(.sds) .home-podium .avatar:not(.is-empty):not(.is-photo), :where(.sds).home-podium .avatar:not(.is-empty):not(.is-photo) { border: 1px solid var(--black-12); }
-:where(.sds) .home-podium .is-1 .avatar, :where(.sds).home-podium .is-1 .avatar { box-shadow: var(--shadow-card); }
-/* A place past the podium leads its row as the bare number. */
-:where(.sds) .home-rank, :where(.sds).home-rank {
-  display: grid;
-  place-items: center;
-  width: 20px;
-  color: var(--text-muted);
-  font-size: var(--text-12);
-  font-weight: 500;
-  font-variant-numeric: var(--numeric);
-}
 /* Maintenance overview: PMs completed leads, then three figures in columns split by a hairline. The columns take no fill. */
 :where(.sds) .home-maint, :where(.sds).home-maint {
   display: flex;
@@ -10153,9 +9874,6 @@ html[data-theme="dark"] :where(.sds) .board-fact, html[data-theme="dark"] :where
 :where(.sds) .boards-side .board-card.board-custom-list:not(.is-drop) > .widget-head, :where(.sds).boards-side .board-card.board-custom-list:not(.is-drop) > .widget-head {
   background: color-mix(in srgb, var(--board-list-color) 12%, var(--white));
 }
-:where(.sds) .boards-side .board-custom-list .board-room:not(.is-done, .is-selected, .board-room-skeleton):hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)), :where(.sds).boards-side .board-custom-list .board-room:not(.is-done, .is-selected, .board-room-skeleton):hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)) {
-  background: color-mix(in srgb, var(--board-list-color) 8%, var(--white));
-}
 :where(.sds) .board-list-swatch, :where(.sds).board-list-swatch {
   box-sizing: border-box;
   flex: none;
@@ -10172,63 +9890,16 @@ html[data-theme="dark"] :where(.sds) .board-fact, html[data-theme="dark"] :where
 :where(.sds) .board-print-frame, :where(.sds).board-print-frame { position: fixed; inline-size: 0; block-size: 0; border: 0; inset: 0 auto auto 0; }
 
 /* The rows sit 2px in, like a widget list. */
-:where(.sds) .board-rooms, :where(.sds).board-rooms {
-  display: flex;
-  flex-direction: column;
-  margin: 0;
-  padding: var(--space-2);
-  list-style: none;
-}
 
 /* One room, one line: state, number, type, service, then the one fact that changes through the day. */
-:where(.sds) .board-room, :where(.sds).board-room {
-  display: grid;
-  grid-template-columns: 18px 36px 44px 52px minmax(0, 1fr) auto;
-  align-items: center;
-  column-gap: var(--space-4);
-  min-height: 40px;
-  padding: 0 var(--space-8);
-  border-radius: 4px;
-  color: var(--black);
-  font-size: var(--text-16);
-  line-height: 22px;
-  cursor: grab;
-}
-
-:where(.sds) .board-room:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)), :where(.sds).board-room:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)) { background: var(--surface-hover); }
 
 /* A cleaned room keeps the complete green. Hover does not wash it back to grey. */
-:where(.sds) .board-room.is-done, :where(.sds).board-room.is-done,
-:where(.sds) .board-room.is-done:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)), :where(.sds).board-room.is-done:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)) {
-  background: color-mix(in srgb, var(--status-complete) 14%, transparent);
-}
-
-:where(.sds) .board-room:active, :where(.sds).board-room:active { cursor: grabbing; }
-:where(.sds) .board-room[data-readonly], :where(.sds).board-room[data-readonly] { cursor: default; }
-
-:where(.sds) .board-room.is-dragging, :where(.sds).board-room.is-dragging { opacity: 0.4; }
 
 /* Auto-assign uses the Transitions.dev skeleton reveal pattern, tuned to board row geometry. */
 :where(.sds) .boards-page, :where(.sds).boards-page {
   --t-skel-reveal-dur: 360ms;
   --t-skel-reveal-blur: 2px;
   --t-skel-reveal-ease: var(--ease-out);
-}
-
-:where(.sds) .board-room.is-leaving, :where(.sds).board-room.is-leaving {
-  opacity: 0.28;
-  scale: 0.985;
-  pointer-events: none;
-  transition: opacity 220ms var(--ease-out), scale 220ms var(--ease-out);
-}
-
-:where(.sds) .board-room-skeleton, :where(.sds).board-room-skeleton,
-:where(.sds) .board-room-skeleton:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)), :where(.sds).board-room-skeleton:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)) {
-  background: none;
-  cursor: default;
-  pointer-events: none;
-  animation: t-skel-row-in 220ms var(--ease-out) backwards;
-  animation-delay: calc(min(var(--sk-i, 0), 10) * 36ms);
 }
 
 :where(.sds) .board-sk, :where(.sds).board-sk {
@@ -10251,24 +9922,6 @@ html[data-theme="dark"] :where(.sds) .board-fact, html[data-theme="dark"] :where
   background: linear-gradient(90deg, transparent 25%, color-mix(in srgb, var(--on-image) 28%, transparent) 50%, transparent 75%);
   animation: board-sk-shimmer 640ms linear backwards;
   animation-delay: calc(180ms + min(var(--sk-i, 0), 5) * 36ms);
-}
-
-:where(.sds) .board-room.is-arriving.t-skel-content, :where(.sds).board-room.is-arriving.t-skel-content {
-  animation: t-skel-reveal var(--t-skel-reveal-dur) var(--t-skel-reveal-ease) backwards;
-  animation-delay: calc(min(var(--sk-i, 0), 10) * 36ms);
-}
-
-:where(.sds) .board-room.t-skel-content, :where(.sds).board-room.t-skel-content {
-  opacity: 0;
-  filter: blur(var(--t-skel-reveal-blur));
-  transition:
-    opacity var(--t-skel-reveal-dur) var(--t-skel-reveal-ease),
-    filter var(--t-skel-reveal-dur) var(--t-skel-reveal-ease);
-}
-
-:where(.sds) .board-room.t-skel-content.is-revealed, :where(.sds).board-room.t-skel-content.is-revealed {
-  opacity: 1;
-  filter: blur(0);
 }
 
 @keyframes t-skel-row-in {
@@ -10318,22 +9971,9 @@ html[data-theme="dark"] :where(.sds) .board-fact, html[data-theme="dark"] :where
 
 :where(.sds) .board-drag-ghost.is-selected, :where(.sds).board-drag-ghost.is-selected { background: linear-gradient(var(--filter-chip-bg), var(--filter-chip-bg)) var(--white); }
 
-:where(.sds) .board-room-lead, :where(.sds).board-room-lead {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 18px;
-  height: 18px;
-}
-
-:where(.sds) .board-room-lead .check, :where(.sds).board-room-lead .check { cursor: pointer; }
-
 /* On a hovered row the box steps past the row's grey. */
-:where(.sds) .board-room:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)) .check:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)):not([aria-checked="true"]) .check-box, :where(.sds).board-room:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)) .check:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)):not([aria-checked="true"]) .check-box { background: var(--grey); }
 
 /* A picked room is tinted like a picked person, and hover does not add a second step. */
-:where(.sds) .board-room.is-selected, :where(.sds).board-room.is-selected,
-:where(.sds) .board-room.is-selected:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)), :where(.sds).board-room.is-selected:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)) { background: var(--filter-chip-bg); }
 
 /* While rooms are picked the toolbar is their actions. Clear sits at the far end. */
 :where(.sds) .notes-page .page-toolbar.board-picked, :where(.sds).notes-page .page-toolbar.board-picked {
@@ -10357,175 +9997,11 @@ html[data-theme="dark"] :where(.sds) .board-fact, html[data-theme="dark"] :where
 
 :where(.sds) .board-picked-clear, :where(.sds).board-picked-clear { margin-left: auto; }
 
-:where(.sds) .board-room-number, :where(.sds).board-room-number {
-  font-weight: 500;
-  font-variant-numeric: var(--numeric);
-  white-space: nowrap;
-}
-
-:where(.sds) .board-room-link, :where(.sds).board-room-link {
-  padding: 0;
-  border: 0;
-  border-radius: 3px;
-  background: none;
-  color: inherit;
-  font-family: inherit;
-  font-size: inherit;
-  line-height: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-
-:where(.sds) .board-room-link:is(:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)), :focus-visible), :where(.sds).board-room-link:is(:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)), :focus-visible) {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-:where(.sds) .board-room.is-dnd .board-room-number, :where(.sds).board-room.is-dnd .board-room-number { color: var(--text-muted); }
-
-:where(.sds) .board-room.is-done .board-room-number, :where(.sds).board-room.is-done .board-room-number { color: var(--status-complete); }
-
-:where(.sds) .board-room-input, :where(.sds).board-room-input {
-  width: 100%;
-  min-width: 0;
-  padding: 0;
-  border: 0;
-  outline: none;
-  background: transparent;
-  box-shadow: inset 0 -1px 0 var(--black-25);
-  color: var(--black);
-  font: inherit;
-  font-weight: 500;
-}
-
-:where(.sds) .board-room-input::placeholder, :where(.sds).board-room-input::placeholder { color: var(--black-25); }
-
-:where(.sds) .board-room-type, :where(.sds).board-room-type {
-  color: var(--text-muted);
-  font-size: var(--text-14);
-  font-variant-numeric: var(--numeric);
-  white-space: nowrap;
-}
-
-:where(.sds) .board-room-service, :where(.sds).board-room-service { min-width: 0; }
-
 /* The service is a choice, so it is a chip: clear at rest, the chevron and one step of fill on hover. The word stays on its column. */
-:where(.sds) .board-chip, :where(.sds).board-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-4);
-  height: 24px;
-  margin-left: calc(-1 * var(--space-4));
-  padding: 2px 4px;
-  border-radius: 4px;
-  color: var(--black);
-  font-size: var(--text-14);
-  line-height: 20px;
-  white-space: nowrap;
-  transition: background-color var(--motion-hover) ease;
-}
-
-:where(.sds) .board-chip .i, :where(.sds).board-chip .i {
-  display: none;
-  color: var(--black-50);
-}
-
-:where(.sds) .board-chip:not(:disabled):is(:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)), [aria-expanded="true"]), :where(.sds).board-chip:not(:disabled):is(:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)), [aria-expanded="true"]) { background: var(--grey); }
-
-:where(.sds) .board-chip:not(:disabled):is(:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)), [aria-expanded="true"]) .i, :where(.sds).board-chip:not(:disabled):is(:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)), [aria-expanded="true"]) .i { display: inline; }
-
-:where(.sds) .board-chip:disabled, :where(.sds).board-chip:disabled { cursor: inherit; }
-
-:where(.sds) .board-room-trail, :where(.sds).board-room-trail {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 0 var(--space-8);
-  min-width: 0;
-  color: var(--text-muted);
-  font-size: var(--text-13);
-  font-variant-numeric: var(--numeric);
-  white-space: nowrap;
-}
-
-:where(.sds) .board-room-indicators, :where(.sds).board-room-indicators {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-4);
-  color: var(--urgency-high);
-}
-
-:where(.sds) .board-room-timer, :where(.sds).board-room-timer {
-  color: var(--action);
-  font-weight: 500;
-}
 
 /* The checkout time as a small chip: the tag's box and ring on the sidebar grey. */
-:where(.sds) .board-room-due, :where(.sds).board-room-due {
-  display: inline-flex;
-  align-items: center;
-  box-sizing: border-box;
-  height: 20px;
-  padding: var(--space-2) var(--space-4);
-  border-radius: var(--radius-control);
-  background: var(--sidebar-grey);
-  box-shadow: inset 0 0 0 1px var(--black-12);
-  color: var(--black);
-  font-variant-numeric: var(--numeric);
-}
-
-html[data-theme="dark"] :where(.sds) .board-room-due, html[data-theme="dark"] :where(.sds).board-room-due { background: var(--grey); }
 
 /* Notes, do not disturb, and vacant or occupied. The empty notes slot keeps the moon and the letter lined up. */
-:where(.sds) .board-room-flags, :where(.sds).board-room-flags {
-  display: grid;
-  grid-template-columns: 16px 16px 18px;
-  align-items: center;
-  column-gap: 2px;
-}
-
-:where(.sds) .board-room-note, :where(.sds).board-room-note {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--text-muted);
-}
-
-:where(.sds) .board-flag, :where(.sds).board-flag {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 16px;
-  height: 16px;
-  border-radius: 4px;
-  color: var(--black-25);
-}
-
-:where(.sds) .board-flag:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)), :where(.sds).board-flag:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)) { color: var(--black-50); }
-
-:where(.sds) .board-room-moon[aria-pressed="true"], :where(.sds).board-room-moon[aria-pressed="true"] { color: var(--black); }
-
-:where(.sds) .board-room-moon[aria-pressed="true"]:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)), :where(.sds).board-room-moon[aria-pressed="true"]:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)) { color: var(--black); }
-
-:where(.sds) .board-stay, :where(.sds).board-stay {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 20px;
-  height: 20px;
-  border-radius: var(--radius-circle);
-  background: var(--action-tint);
-  color: var(--action);
-  font-size: var(--text-12);
-  font-weight: 600;
-  line-height: 1;
-}
-
-:where(.sds) .board-stay[aria-pressed="true"], :where(.sds).board-stay[aria-pressed="true"] {
-  background: color-mix(in srgb, var(--urgency-high) 16%, transparent);
-  color: var(--urgency-high);
-}
 
 /* The mix of work under the rooms: small, muted, with the counts in the strong ink. */
 :where(.sds) .board-split, :where(.sds).board-split {
@@ -10603,18 +10079,6 @@ html[data-theme="dark"] :where(.sds) .board-room-due, html[data-theme="dark"] :w
   font-size: var(--text-14);
   line-height: 20px;
 }
-
-html[data-theme="dark"] :where(.sds) .board-room:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)), html[data-theme="dark"] :where(.sds).board-room:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)) { background: var(--grey); }
-
-html[data-theme="dark"] :where(.sds) .board-room.is-done, html[data-theme="dark"] :where(.sds).board-room.is-done,
-html[data-theme="dark"] :where(.sds) .board-room.is-done:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)), html[data-theme="dark"] :where(.sds).board-room.is-done:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)) {
-  background: color-mix(in srgb, var(--status-complete) 12%, transparent);
-}
-
-html[data-theme="dark"] :where(.sds) .board-room.is-selected, html[data-theme="dark"] :where(.sds).board-room.is-selected,
-html[data-theme="dark"] :where(.sds) .board-room.is-selected:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)), html[data-theme="dark"] :where(.sds).board-room.is-selected:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)) { background: var(--filter-chip-bg); }
-
-html[data-theme="dark"] :where(.sds) .board-room:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)) .check:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)):not([aria-checked="true"]) .check-box, html[data-theme="dark"] :where(.sds).board-room:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)) .check:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)):not([aria-checked="true"]) .check-box { background: var(--black-12); }
 
 html[data-theme="dark"] :where(.sds) .board-chip:not(:disabled):is(:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)), [aria-expanded="true"]), html[data-theme="dark"] :where(.sds).board-chip:not(:disabled):is(:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)), [aria-expanded="true"]), html[data-theme="dark"] :where(.sds) .board-card .widget-head .board-card-avatar, html[data-theme="dark"] :where(.sds).board-card .widget-head .board-card-avatar { background: var(--black-12); }
 
@@ -10894,7 +10358,6 @@ html[data-theme="dark"] :where(.sds) .board-chip:not(:disabled):is(:hover:where(
   font-weight: 400;
   line-height: 16px;
 }
-:where(.sds) .housekeeper-page .board-room-timer, :where(.sds).housekeeper-page .board-room-timer { font-weight: 400; }
 
 /* Apply the same scale to both detail tabs, without styling the To-dos table. */
 :where(.sds) .housekeeper-analytics, :where(.sds).housekeeper-analytics,
@@ -11380,41 +10843,6 @@ html[data-theme="dark"] :where(.sds) .board-limits-table tr[data-selected], html
 :where(.sds) .board-volume-overview, :where(.sds).board-volume-overview { padding: var(--space-16); flex-shrink: 0; }
 :where(.sds) .board-volume-link, :where(.sds).board-volume-link { padding: var(--space-8); border-radius: var(--radius-control); text-align: left; cursor: pointer; }
 :where(.sds) .board-volume-link:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)), :where(.sds).board-volume-link:hover:where(:not(:disabled, [aria-disabled="true"], [aria-disabled="true"] *)) { background: var(--surface-hover); }
-
-:where(.sds) .board-room-status, :where(.sds).board-room-status {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  gap: var(--space-16);
-  width: min(820px, 100%);
-  min-width: 0;
-  min-height: 0;
-  margin-inline: auto;
-  padding: var(--space-25) var(--space-16) var(--space-16);
-}
-
-:where(.sds) .board-room-status > .tabs-frame, :where(.sds).board-room-status > .tabs-frame { align-self: flex-start; max-width: 100%; }
-
-:where(.sds) .board-room-status-filters, :where(.sds).board-room-status-filters {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-8);
-}
-
-:where(.sds) .board-room-status-filter-trigger.trigger, :where(.sds).board-room-status-filter-trigger.trigger {
-  flex: none;
-  width: calc(var(--space-20) * 2 + var(--space-4));
-  gap: var(--space-4);
-}
-:where(.sds) .board-room-status-filters > .search, :where(.sds).board-room-status-filters > .search { max-width: 100%; }
-
-:where(.sds) .board-room-status-value, :where(.sds).board-room-status-value {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-8);
-  color: var(--black);
-}
 
 :where(.sds) .board-report-full, :where(.sds).board-report-full { grid-column: 1 / -1; }
 :where(.sds) .board-report-add, :where(.sds).board-report-add, :where(.sds) .board-report-roster, :where(.sds).board-report-roster, :where(.sds) .board-report-recipients, :where(.sds).board-report-recipients { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); }

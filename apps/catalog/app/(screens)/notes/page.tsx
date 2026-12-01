@@ -5,7 +5,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { putBack, useNotify } from "../action-toast";
 import { FilterMenu, ReplyForm, SearchBox } from "../chrome";
-import { EditText } from "../edit-text";
+import { EditText } from "@lance-live/sds";
 import { Glyph } from "../glyph";
 import { PageLayout } from "../page-layout";
 

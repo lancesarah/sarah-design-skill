@@ -763,3 +763,39 @@ Example placeholders in English text inputs and multiline descriptions use `e.g.
 - `FileDropZone` imports from `@lance-live/sds/file-drop-zone`. Supply title, description, choose/drop handlers, disabled state, and `hasFile`. File validation and the native picker remain the calling flow's responsibility.
 - `SettingsSwitch` imports from `@lance-live/sds/settings-switch` and uses checked/onCheckedChange. Its existing Switch drawing is shared; do not invent a second visual switch.
 - Busy rows and segmented controls use the shared 500ms pending-feedback delay. Interaction locks immediately; quick saves keep the surface steady. Disabled controls do not take hover fills.
+
+## Navigation patterns
+
+- When: opening the workspace or account action menu, choosing a scope from grouped options, or showing the navigation on a narrow screen.
+- Components: `ActionMenu` for a caller-provided trigger and actions. `Menu groups={…}` for a searchable selection with section headings, keywords, and optional trailing counts. `SidebarDrawer` for a narrow viewport with the existing `Sidebar`.
+- Keep the collapsed desktop rail on `Sidebar`. Pass the account and workspace data into the trigger and leave navigation to the feature.
+- Use `AssignedDropdown` for people and `RoomPicker` to select a known room. Use `RoomCell` for a typed room number.
+
+## Register controls
+
+- Use `FilterRow` with `SearchField`, `FilterPicker`, and applied filters. Choose `layout="sheet"` for a register and `layout="notes"` to place chips under the Notes actions. Use `searchOptions` and `clearGroup` when an option group is long or individually resettable.
+- Use `DateRangePicker` for a date range with an explicit Apply action. Use `PeriodControl` to supply named presets and hold the applied period in one value. Feature code owns allowed presets and reporting dates. Calendar days are local calendar dates.
+- `DataTable` uses its existing 12px column inset. Use `pin: true` on the first visible sheet column if a wide register needs a persistent record name, and `align: "end"` for numeric columns. Use `isRowClickable` when some records have no destination.
+- Pass `loading` while waiting for the first rows. Pass an `Empty` with a clear-filters action when the data has loaded and filtering found zero matches. Previously loaded rows stay available during a refresh.
+
+## Records and scheduling
+
+- Use `EditText` to draw the hover pencil around a detail editor. The feature owns the field value and save behavior. Use `DetailPanel placement="viewport"` for a viewport-anchored sheet, with `--detail-panel-top` if the page has persistent header chrome.
+- Use `ScheduleFields` for one weekday and one time or a start/end pair. Leave recurrence, time zones, validation, and multiple availability windows with the feature.
+- Use `InlineRetry` for a load failure a person can retry in place. Write the message for that section. `ConfirmDialog` still owns a destructive decision and `Toast` owns transient feedback.
+- Keep compact settings popups on the existing form-dialog classes. Use `FileDropZone`, `PhotoThumb`, and `PhotoViewer` for upload and viewing.
+
+## Reporting components
+
+- Use `MetricDelta` for a comparison against a named baseline. The caller formats the comparison and decides whether it needs attention. Use `WidgetSkeleton` for a figure or series of figures before data arrives, and `WidgetEmpty` after a successful empty result.
+- Use `ValueBar` to compare one value to a maximum, `Meter` for progress, and `ShareBar` for shares of one whole. Use `LegendKey` for a caller-provided chart series color.
+- Use `ChartTooltip` with a single value or a list of series. The chart owns placement and the active point. Use the ordinary `Tooltip` and `InfoTooltip` for controls and help.
+- Use `ProportionDonut` with labeled segments for a share of a whole. Keep an unavailable or empty total distinct from a measured zero.
+- Use `MapFrame`, `MapPin`, `MapLegend`, and `MapSelection` around the feature’s map canvas. The feature owns tiles, coordinates, camera behavior, and selection.
+
+## Operations patterns
+
+- Use `BoardRoomRow` for room identity, service, and facts. Choose read-only for a profile. Boards owns assignment, drag, and editing callbacks.
+- Use `Podium` for the ranked top three and `LeaderboardRow` for the following rows. Both use the existing person and widget styling.
+- Use `ConversationRow` inside a conversation listbox. The parent owns selection and opening the thread. Use `Composer` with `value`, `onValueChange`, `onSend`, and `pending` for live messages. Pass attachments only where needed.
+- Use `LancePanel` for an assistant shell, `SourceCitation` to open cited evidence, and `SourcePreview` to show it. The feature supplies the response, source data, and any navigation.

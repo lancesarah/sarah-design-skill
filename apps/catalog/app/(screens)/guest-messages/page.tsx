@@ -8,7 +8,7 @@ import { useNotify } from "../action-toast";
 import { clockTime, continuesRun, type ChatLine } from "../chat-data";
 import { FilterGroupsMenu, SearchBox } from "../chrome";
 import { hrefFor } from "../hrefs";
-import { EditText } from "../edit-text";
+import { EditText } from "@lance-live/sds";
 import { ThreadReply } from "../messages";
 import { PageLayout } from "../page-layout";
 

@@ -18,7 +18,7 @@ export function FilterRow({ search, picker, applied = [], actions, layout = "she
       {applied.length ? (
         <div className="shared-filter-applied">
           {applied.map(({ id, name, value, onRemove }) => (
-            <Chip key={id} filter={{ name, value }} glyph="close" aria-label={`Remove ${name}: ${value}`} onClick={onRemove} />
+          <Chip key={id} filter={{ name, value }} aria-label={`Remove ${name}: ${value}`} onClick={onRemove} />
           ))}
         </div>
       ) : null}

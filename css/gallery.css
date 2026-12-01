@@ -3459,6 +3459,10 @@ html[data-theme="dark"] .settings-row:hover:where(:not(:disabled, [aria-disabled
 .date-range .cal-day.is-in-range:hover:not(:disabled) {
   background: var(--action-tint-hover);
 }
+.date-range .cal-day:is(.is-range-start, .is-range-end):not(.is-preview):hover:not(:disabled) {
+  background: var(--action-hover);
+  color: var(--white);
+}
 .date-range .cal-day:focus-visible {
   outline: 1px solid var(--black);
   outline-offset: -1px;
